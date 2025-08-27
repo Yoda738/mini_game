@@ -42,7 +42,7 @@
             // 
             this.timerupdate.Enabled = true;
             this.timerupdate.Interval = 33;
-            this.timerupdate.Tick += new System.EventHandler(this.GameUpdate);
+            this.timerupdate.Tick += new System.EventHandler(this.GUpdate);
             // 
             // label1
             // 

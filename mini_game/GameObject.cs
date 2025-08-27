@@ -23,13 +23,6 @@ namespace mini_game
         {
             // Konstruktor – leer (noch keine Initialisierung nötig)
         }
-
-        /// <summary>
-        /// Führt alle spielrelevanten Updates pro Frame aus:
-        /// - Spieler-Updates
-        /// - Kollisionen
-        /// - Entfernen von Objekten
-        /// </summary>
         public virtual void GameUpdate()
         {
             Debug.WriteLine("1");
@@ -39,25 +32,10 @@ namespace mini_game
                 foreach (FireBall f in Core.FireBalllist)
                 {
                     // Kontrolieren ob FireBall no exestieren sollte
-                    f.Update();
                     if (f.Destruct)
                     {
                         fireballsToRemove.Add(f);
                     }
-                }
-
-                    foreach (Player player in Core.player)
-                {
-                    player.Update();
-                }
-                foreach (Skelet1 skelet in Core.SkeletList)
-                {
-                    skelet.Update();
-                }
-
-                foreach (BotGatherer bots in Core.bots)
-                {
-                    bots.Update();
                 }
 
                 Coin_Vollect();
@@ -102,6 +80,7 @@ namespace mini_game
                 Controls.Remove(fireBall);
                 fireBall.fireballImage.Dispose();
                 fireBall.Dispose();
+                Form1.gameObjectsRemove.Add(fireBall);
             }
 
             foreach (Skelet1 s in Skelet1ToRemove)
@@ -110,6 +89,7 @@ namespace mini_game
                 Controls.Remove(s);
                 s.Skelet1Image.Dispose();
                 s.Dispose();
+                Form1.gameObjectsRemove.Add(s);
             }
 
         }
@@ -168,6 +148,7 @@ namespace mini_game
                 Controls.Remove(coin);
                 coin.shroomsimage.Dispose();
                 coin.Dispose();
+                Form1.gameObjectsRemove.Add(coin);
             }
         }
 

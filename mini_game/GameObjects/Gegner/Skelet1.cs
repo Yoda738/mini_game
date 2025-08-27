@@ -67,7 +67,7 @@ namespace mini_game.GameObjects.Gegner
             }
         }
 
-        public new void Update()
+        public override void GameUpdate()
         {
             MoveTowards(Core.Player_x, Core.Player_y, speed);
         }

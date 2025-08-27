@@ -57,7 +57,7 @@ namespace mini_game.GameObjects
 
         }
 
-        public new void Update()
+        public override void GameUpdate()
         {
             //base.GameUpdate();
             Debug.WriteLine("3");

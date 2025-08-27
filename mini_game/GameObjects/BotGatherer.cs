@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 namespace mini_game.GameObjects
 {
-    public class BotGatherer : Unit
+    public class BotGatherer : GameObject
     {
         private int speed = 5;
         public Image wizzardRedImage;
@@ -46,7 +46,7 @@ namespace mini_game.GameObjects
             Point pt = Location;
             g.DrawImage(wizzardRedImage, pt.X, pt.Y, 64, 64); // mit Alphakanal!
         }
-        public new void Update()
+        public override void GameUpdate()
         {
             Coin c = GetClosest();
 

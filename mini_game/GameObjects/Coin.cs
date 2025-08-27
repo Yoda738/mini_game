@@ -8,7 +8,8 @@ using System.Windows.Forms;
 
 namespace mini_game.GameObjects
 {
-    public class Coin : Control
+    public class Coin : GameObject
+
     {
         public bool destruct = false;
         public Image shroomsimage;

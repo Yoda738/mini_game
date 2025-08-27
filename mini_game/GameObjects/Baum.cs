@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace mini_game.GameObjects
 {
-    public class Baum : Control
+    public class Baum : GameObject
     {
         public bool destruct = false;
         public Image baumimage;

@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 namespace mini_game.GameObjects
 {
-     public class Player : Unit
+     public class Player : GameObject
     {
         private short speed = 5;
         public Image wizzardImage;
@@ -45,38 +45,41 @@ namespace mini_game.GameObjects
         public void Draw(Graphics g)
         {
             Point pt = Location;
+            Debug.WriteLine($"Player draw Position: {pt.X}, {pt.Y}");
             g.DrawImage(wizzardImage, pt.X, pt.Y, 64, 64); // mit Alphakanal!
-        } 
+        }
 
-        public new void Update()
+        public override void GameUpdate()
         {
-           
             Debug.WriteLine("2");
             Debug.WriteLine("Move");
-            Point pt = Location;
+            Point pt = this.Location;
 
             if (Core.IsUp)
             {
-                Top -= speed;
-                Core.Player_y = Top;
+                pt.Y -= speed;
+                Core.Player_y = pt.Y;
                 Debug.WriteLine("up");
             }
             if (Core.IsDown)
             {
-                Top += speed;
-                Core.Player_y = Top;
+                pt.Y += speed;
+                Core.Player_y = pt.Y;
                 Debug.WriteLine(pt.X);
             }
             if (Core.IsLeft)
             {
-                Left -= speed;
-                Core.Player_x = Left;
+                pt.X -= speed;
+                Core.Player_x = pt.X;
             }
             if (Core.IsRight)
             {
-                Left += speed;
-                Core.Player_x = Left;
+                pt.X += speed;
+                Core.Player_x = pt.X;
             }
+            Debug.WriteLine($"Player Position: {pt.X}, {pt.Y}");
+            // Optional – wird durch Änderung von Left/Top automatisch aktualisiert
+            Location = new Point(pt.X, pt.Y);
         }
     }
 }

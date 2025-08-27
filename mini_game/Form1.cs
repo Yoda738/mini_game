@@ -19,10 +19,13 @@ namespace mini_game
 {
     public partial class Form1 : Form
     {
-
+        private List<GameObject> gameObjects = new List<GameObject>();
+        public static List<GameObject> gameObjectsRemove = new List<GameObject>();
         public Form1()
         {
             InitializeComponent();
+            timerupdate.Start();
+
             this.Resize += Form1_Resize;
 
             KeyPreview = true;
@@ -30,29 +33,28 @@ namespace mini_game
             BotGatherer b = new BotGatherer();
             Controls.Add(b);
             Core.bots.Add(b);
+            gameObjects.Add(b);
 
-            
+
 
             Player p = new Player();
             Controls.Add(p);
             Core.player.Add(p);
-            // CreateAndShowBitmap();
+            gameObjects.Add(p);
 
             Baum ba = new Baum(200,200);
             Controls.Add(ba);
             Core.BaumList.Add(ba);
 
             this.DoubleBuffered = true;
-            this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
-            this.UpdateStyles();
 
             DemoClass demo = new DemoClass();
 
-            GameObject gameObject = new GameObject();
+            gameObjects.Add(new GameObject());
+            //gameObjects.Add(new Player());
 
-           
         }
-
+        
         private static readonly Random r = new Random();
 
         private void OnKeyDown(object sender, KeyEventArgs e)
@@ -113,7 +115,7 @@ namespace mini_game
             Coin coin = new Coin(x, y);
             Controls.Add(coin);
             Core.Coinlist.Add(coin);
-
+            gameObjects.Add(coin);
             label2.Text = $"{Core.Coinlist.Count} Left";
         }
 
@@ -131,11 +133,15 @@ namespace mini_game
                     fb.Draw(g); // Zeichnet mit Alpha
 
                 foreach (var fb in Core.player)
+                {
+                    Debug.WriteLine($"Player Draw: {fb.Location}");
                     fb.Draw(g); // Zeichnet mit Alpha
-
+                }
                 foreach (var fb in Core.bots)
+                {
+                    Debug.WriteLine($"Player Draw: {fb.Location}");
                     fb.Draw(g); // Zeichnet mit Alpha
-
+                }
                 foreach (var fb in Core.SkeletList)
                     fb.Draw(g); // Zeichnet mit Alpha
 
@@ -167,6 +173,7 @@ namespace mini_game
                 FireBall f = new FireBall();
                 Controls.Add(f);
                 Core.FireBalllist.Add(f);
+                gameObjects.Add(f);
             }
 
         }
@@ -222,10 +229,12 @@ namespace mini_game
             Skelet1 s = new Skelet1(x, y);
             Controls.Add(s);
             Core.SkeletList.Add(s);
+            gameObjects.Add(s);
         }
 
 
-        private void GameUpdate(object sender, EventArgs e)
+
+        private void GUpdate(object sender, EventArgs e)
         {
             Debug.WriteLine("update");
             Coin_Generate();
@@ -233,15 +242,21 @@ namespace mini_game
             AddCoin();
             SkeletSpaner();
 
-            List<GameObject> gameObject = new List<GameObject>();
-            gameObject.Add(new GameObject());
 
-            foreach (var Object in gameObject) Object.GameUpdate();
+            foreach (GameObject Object in gameObjects)
+            {
+                Object.GameUpdate();
+            }
 
-            
+            foreach (GameObject Object in gameObjectsRemove)
+            {
+                gameObjects.Remove(Object);
+                Controls.Remove(Object);
+                Object.Dispose();
+            }
         }
 
-        private void Ausgabe(object sender, EventArgs e)
+    private void Ausgabe(object sender, EventArgs e)
         {
             Invalidate();
         }
