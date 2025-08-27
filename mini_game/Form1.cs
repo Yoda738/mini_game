@@ -248,6 +248,8 @@ namespace mini_game
                 Object.GameUpdate();
             }
 
+
+
             foreach (GameObject Object in gameObjectsRemove)
             {
                 gameObjects.Remove(Object);
