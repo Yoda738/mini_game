@@ -20,6 +20,7 @@ namespace mini_game.GameObjects
         public virtual void game()
         {
             Debug.WriteLine("This is update of Unit");
+
         }
     }
 
