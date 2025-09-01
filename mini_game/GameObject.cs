@@ -100,7 +100,7 @@ namespace mini_game
                     coinsToRemove.Add(coin);
                     continue;
                 }
-                // Test
+                // Testasdasd
 
                 // Spieler sammelt Coin
                 foreach (Player p in Core.player)
