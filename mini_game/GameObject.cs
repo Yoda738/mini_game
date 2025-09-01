@@ -58,18 +58,12 @@ namespace mini_game
                 foreach (FireBall f in Core.FireBalllist)
                 {
                     // Kontrolieren ob FireBall no exestieren sollte
-                   
-                    FireBallpos = new Point(f.FireBall_X, f.FireBall_Y);
 
-                    if (Math.Abs(Skelet1pos.X - FireBallpos.X) <= 30 &&
-                        Math.Abs(Skelet1pos.Y - FireBallpos.Y) <= 30)
+                    if (s.Intersects(f))
                     {
-                        if (HitBoxGenerator.PixelHitTest(f.FireBallHitbox, FireBallpos, s.Skelet1Hitbox, Skelet1pos))
-                        {
-                            Skelet1ToRemove.Add(s);
-                            fireballsToRemove.Add(f);
-                            break; // Treffer erkannt → Fireball wird entfernt
-                        }
+                        Skelet1ToRemove.Add(s);
+                        fireballsToRemove.Add(f);
+                        break;
                     }
                 }
             }

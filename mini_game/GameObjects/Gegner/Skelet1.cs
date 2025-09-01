@@ -30,6 +30,16 @@ namespace mini_game.GameObjects.Gegner
             Skelet1Bitmap.Dispose();
         }
 
+        public bool Intersects(FireBall fireball)
+        {
+            Point fireBallPos = fireball.Location;
+            if (Math.Abs(Location.X - fireBallPos.X) <= 30 &&
+                Math.Abs(Location.Y - fireBallPos.Y) <= 30)
+            {
+                return HitBoxGenerator.PixelHitTest(fireball.FireBallHitbox, fireBallPos, Skelet1Hitbox, Location);
+            }
+            return false;
+        }
         public void Draw(Graphics g)
         {
             Point pt = Location;

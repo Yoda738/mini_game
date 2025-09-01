@@ -46,14 +46,6 @@ namespace mini_game.GameObjects
         }
         private void InitializeComponent()
         {
-           // this.SuspendLayout();
-            // 
-            // FireBall
-            // 
-            //this.BackColor = System.Drawing.Color.Transparent;
-            //this.Name = "FireBall";
-            //this.Size = new System.Drawing.Size(10, 10);
-           // this.ResumeLayout(false);
 
         }
 
