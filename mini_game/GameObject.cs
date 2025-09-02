@@ -8,7 +8,7 @@ using mini_game.GameObjects.Gegner;
 
 namespace mini_game
 {
-    public class GameObject : Control
+    public class GameObject : Control 
     {
         // Positionen temporärer Objekte
         private Point Playerpos;
@@ -92,52 +92,11 @@ namespace mini_game
             List<Coin> coinsToRemove = new List<Coin>();
             foreach (Coin coin in Core.Coinlist)
             {
-                Shroompos = new Point(coin.Shroom_X, coin.Shroom_Y);
-                coin.Selfdestruct(); // Autodestroy (z. B. Zeitablauf)
-
-                if (coin.destruct)
-                {
-                    coinsToRemove.Add(coin);
-                    continue;
-                }
-                // Testasdasd
-
-                // Spieler sammelt Coin
-                foreach (Player p in Core.player)
-                {
-                    Playerpos = new Point(Core.Player_x, Core.Player_y);
-
-                    if (Math.Abs(Playerpos.X - Shroompos.X) <= 45 &&
-                        Math.Abs(Playerpos.Y - Shroompos.Y) <= 45)
-                    {
-                        if (HitBoxGenerator.PixelHitTest(p.PlayerHitbox, Playerpos, coin.shroomsHitBox, Shroompos))
-                        {
-                            coinsToRemove.Add(coin);
-                            Core.Coins++;
-                            break;
-                        }
-                    }
-                }
-
-                // Bot sammelt Coin
-                foreach (BotGatherer b in Core.bots)
-                {
-                    Botpos = new Point(Core.Bot_x, Core.Bot_y);
-
-                    if (Math.Abs(Botpos.X - Shroompos.X) <= 50 &&
-                        Math.Abs(Botpos.Y - Shroompos.Y) <= 50)
-                    {
-                        if (HitBoxGenerator.PixelHitTest(b.BotHitbox, Botpos, coin.shroomsHitBox, Shroompos))
-                        {
-                            coinsToRemove.Add(coin);
-                            Core.Coins++;
-                            break;
-                        }
-                    }
-                }
+                coin.Selfdestruct();
             }
 
-            foreach (Coin coin in coinsToRemove)
+
+                foreach (Coin coin in coinsToRemove)
             {
                 Core.Coinlist.Remove(coin);
                 Controls.Remove(coin);
@@ -147,6 +106,10 @@ namespace mini_game
             }
         }
 
+        public virtual bool Intersect(ICollidable other)
+        {
+            return false;
+        }
     }
 }
 

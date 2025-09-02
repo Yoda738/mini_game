@@ -18,15 +18,6 @@ namespace mini_game.GameObjects
 
         private void InitializeComponent()
         {
-            this.SuspendLayout();
-            // 
-            // BotGatherer
-            // 
-            //this.BackColor = System.Drawing.Color.Transparent;
-            //this.Name = "BotGatherer";
-            //this.Size = new System.Drawing.Size(10, 10);
-            //this.ResumeLayout(false);
-
         }
         public BotGatherer()
         {
@@ -106,6 +97,7 @@ namespace mini_game.GameObjects
                 }     
             }
             return c;
-        }       
+        }
+
     }
 }

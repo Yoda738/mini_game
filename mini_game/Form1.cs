@@ -19,8 +19,12 @@ namespace mini_game
 {
     public partial class Form1 : Form
     {
+        
         private List<GameObject> gameObjects = new List<GameObject>();
+        
         public static List<GameObject> gameObjectsRemove = new List<GameObject>();
+        
+
         public Form1()
         {
             InitializeComponent();
@@ -37,10 +41,10 @@ namespace mini_game
 
 
 
-            Player p = new Player();
-            Controls.Add(p);
-            Core.player.Add(p);
-            gameObjects.Add(p);
+            Player player = new Player();
+            Controls.Add(player);
+            Core.player.Add(player);
+            gameObjects.Add(player);
 
             Baum ba = new Baum(200,200);
             Controls.Add(ba);
@@ -51,7 +55,7 @@ namespace mini_game
             DemoClass demo = new DemoClass();
 
             gameObjects.Add(new GameObject());
-            //gameObjects.Add(new Player());
+           // gameObjects.Add(new Player());
 
         }
         
@@ -242,12 +246,28 @@ namespace mini_game
             AddCoin();
             SkeletSpaner();
 
+            List<ICollidable> collidables = gameObjects.OfType<ICollidable>().ToList();
 
             foreach (GameObject Object in gameObjects)
             {
                 Object.GameUpdate();
             }
 
+
+            for (int i = 0; i < collidables.Count; i++)
+            {
+                for (int j = 0; j < collidables.Count; j++)
+                {
+                    ICollidable a = collidables[i];
+                    ICollidable b = collidables[j];
+
+                    if (a.Intersect(b))
+                    {
+                        Console.WriteLine($"Collision detected between object {i} and object {j}");
+
+                    }
+                }
+            }
 
 
             foreach (GameObject Object in gameObjectsRemove)

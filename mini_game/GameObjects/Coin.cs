@@ -5,13 +5,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Diagnostics;
 
 namespace mini_game.GameObjects
 {
-    public class Coin : GameObject
+    public class Coin : GameObject , ICollidable
 
     {
-        public bool destruct = false;
+        public bool Destruct { get; private set; }
         public Image shroomsimage;
         public Bitmap shroomsBitmap;
         public bool[,] shroomsHitBox;
@@ -23,26 +24,54 @@ namespace mini_game.GameObjects
         {
             Location = new System.Drawing.Point(x, y);
             Shroom_X = x;
-            Shroom_Y = y;
-            InitializeComponent();
+            Shroom_Y = y;          
             this.DoubleBuffered = true;
             shroomsimage = Properties.Resources.collectable_shrooms;
             shroomsBitmap = new Bitmap(shroomsimage,24,24);
             shroomsHitBox = HitBoxGenerator.GeneratePixelMask(shroomsBitmap);
             shroomsBitmap.Dispose();
+            InitializeComponent("Coin", shroomsHitBox);
         }
 
-        private void InitializeComponent()
+        public override bool Intersect(ICollidable b)
         {
-            //this.SuspendLayout();
-            // 
-            // Coin
-            // 
-            //this.BackColor = System.Drawing.Color.Transparent;
-            //this.Name = "Coin";
-            //this.Size = new System.Drawing.Size(10, 10);
-            //this.ResumeLayout(false);
+            Debug.WriteLine(b.Name);
+            if (b.Name == "Player")
+            {
+                Point playerPos = new Point(Core.Player_x, Core.Player_y);
+                if (Math.Abs(playerPos.X - Location.X) <= 45 &&
+                    Math.Abs(playerPos.Y - Location.Y) <= 45)
+                {
+                    if (HitBoxGenerator.PixelHitTest(b.Hitbox, playerPos, shroomsHitBox, Location))
+                    {
+                        Destruct = true;
+                        return true;
+                    }
+                }
+            }
+            if (b is BotGatherer bot)
+            {
+                Point botPos = bot.Location;
+                if (Math.Abs(botPos.X - Location.X) <= 50 &&
+                    Math.Abs(botPos.Y - Location.Y) <= 50)
+                {
+                    if (HitBoxGenerator.PixelHitTest(bot.BotHitbox, botPos, shroomsHitBox, Location))
+                    {
+                        Destruct = true;
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
 
+        public bool[,] Hitbox { get; set; }
+        public new string Name { get; set; }
+
+        public void InitializeComponent(string name, bool[,] hitbox)
+        {
+            Name = name;
+            Hitbox = hitbox;
         }
 
         public void Draw(Graphics g)
@@ -57,13 +86,14 @@ namespace mini_game.GameObjects
 
             if (Core.Form1X < pt.X)
             {
-                destruct = true;
+                Destruct = true;
             }
             if (Core.Form1Y < pt.Y)
             {
-                destruct = true;
+                Destruct = true;
             }
 
         }
+
     }
 }

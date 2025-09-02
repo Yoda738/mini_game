@@ -40,6 +40,7 @@ namespace mini_game.GameObjects.Gegner
             }
             return false;
         }
+
         public void Draw(Graphics g)
         {
             Point pt = Location;

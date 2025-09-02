@@ -6,40 +6,36 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Windows.Forms;
+using mini_game.GameObjects.Gegner;
 
 namespace mini_game.GameObjects
 {
-     public class Player : GameObject
+     public class Player : GameObject, ICollidable
     {
         private short speed = 5;
         public Image wizzardImage;
         public bool[,] PlayerHitbox = null;
         private Bitmap wizzardBitmap;
 
-        private void InitializeComponent()
+        public bool[,] Hitbox { get; set; }
+        public new string Name { get; set; }
+
+        public void InitializeComponent(string name, bool[,] hitbox)
         {
-            //this.SuspendLayout();
-            // 
-            // Player
-            // 
-            //this.BackColor = System.Drawing.Color.Transparent;
-            //this.ForeColor = System.Drawing.Color.Transparent;
-            // this.Name = "Player";
-            //this.Size = new System.Drawing.Size(10, 10);
-            // this.ResumeLayout(false);
-
-
+            Name = name;
+            Hitbox = hitbox;
         }
 
         public Player()
         {
-            InitializeComponent();
+            
             this.DoubleBuffered = true;
             wizzardImage = Properties.Resources.wizzard;
             wizzardBitmap = new Bitmap(wizzardImage,64,64);
             Location = new Point(0, 0);
             PlayerHitbox = HitBoxGenerator.GeneratePixelMask(wizzardBitmap);
             wizzardBitmap.Dispose();
+            InitializeComponent("Player", PlayerHitbox);
         }
 
         public void Draw(Graphics g)
@@ -80,6 +76,11 @@ namespace mini_game.GameObjects
             Debug.WriteLine($"Player Position: {pt.X}, {pt.Y}");
             // Optional – wird durch Änderung von Left/Top automatisch aktualisiert
             Location = new Point(pt.X, pt.Y);
+        }
+
+        public override bool Intersect(ICollidable b)
+        {
+            return true;
         }
     }
 }
