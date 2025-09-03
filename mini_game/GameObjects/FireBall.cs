@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 namespace mini_game.GameObjects
 {
-    public class FireBall : GameObject
+    public class FireBall : GameObject, ICollidable
     {
         private int MouseX = 0;
         private int MouseY = 0;
@@ -25,9 +25,14 @@ namespace mini_game.GameObjects
 
         private int speed = 10;
 
+        public bool[,] Hitbox { get; set; }
+        public Image Image { get; set; }
+        public Point Position { get; set; }
+        public new string Name { get; set; }
+
         public FireBall()
         {
-            InitializeComponent();
+            
             MouseX = Core.Mouse_x;
             MouseY = Core.Mouse_y;
             Location = new Point(Core.Player_x, Core.Player_y);
@@ -38,15 +43,34 @@ namespace mini_game.GameObjects
             fireballBitmap.Dispose();
 
         }
-        
-        public void Draw(Graphics g)
+
+        public override bool Intersect(ICollidable b)
+        {
+            if (b.Name == "Skelet1")
+            {
+                if (Math.Abs(b.Position.X - Location.X) <= 45 &&
+                    Math.Abs(b.Position.Y - Location.Y) <= 45)
+                {
+                    if (HitBoxGenerator.PixelHitTest(b.Hitbox, b.Position, FireBallHitbox, Location))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        public override void Draw(Graphics g)
         {
             Point pt = Location;
             g.DrawImage(fireballImage, pt.X, pt.Y, 40, 40); // mit Alphakanal!
         }
-        private void InitializeComponent()
+        public void InitializeComponent(string name, bool[,] hitbox, Point position, Image image)
         {
-
+            Position = position;
+            Name = name;
+            Hitbox = hitbox;
+            Image = image;
         }
 
         public override void GameUpdate()
@@ -54,7 +78,7 @@ namespace mini_game.GameObjects
             //base.GameUpdate();
             Debug.WriteLine("3");
             MoveTowards(MouseX, MouseY, speed);
-            
+            InitializeComponent("FireBall", FireBallHitbox, Location, fireballImage);
         }
 
         public void MoveTowards(int x, int y, float speed)

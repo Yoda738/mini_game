@@ -101,9 +101,6 @@ namespace mini_game
 
             if (Core.BaumList.Count >= 20)
                 return;
-            
-           
-
         }
 
 
@@ -118,7 +115,6 @@ namespace mini_game
 
             Coin coin = new Coin(x, y);
             Controls.Add(coin);
-            Core.Coinlist.Add(coin);
             gameObjects.Add(coin);
             label2.Text = $"{Core.Coinlist.Count} Left";
         }
@@ -130,28 +126,8 @@ namespace mini_game
 
             try
             {
-                foreach (var fb in Core.BaumList)
+                foreach (var fb in gameObjects)
                     fb.Draw(g); // Zeichnet mit Alpha
-
-                foreach (var fb in Core.Coinlist)
-                    fb.Draw(g); // Zeichnet mit Alpha
-
-                foreach (var fb in Core.player)
-                {
-                    Debug.WriteLine($"Player Draw: {fb.Location}");
-                    fb.Draw(g); // Zeichnet mit Alpha
-                }
-                foreach (var fb in Core.bots)
-                {
-                    Debug.WriteLine($"Player Draw: {fb.Location}");
-                    fb.Draw(g); // Zeichnet mit Alpha
-                }
-                foreach (var fb in Core.SkeletList)
-                    fb.Draw(g); // Zeichnet mit Alpha
-
-                foreach (var fb in Core.FireBalllist)
-                    fb.Draw(g); // Zeichnet mit Alpha
-
                 
             }
             catch { }
@@ -176,7 +152,6 @@ namespace mini_game
             {
                 FireBall f = new FireBall();
                 Controls.Add(f);
-                Core.FireBalllist.Add(f);
                 gameObjects.Add(f);
             }
 
@@ -264,7 +239,7 @@ namespace mini_game
                     if (a.Intersect(b))
                     {
                         Console.WriteLine($"Collision detected between object {i} and object {j}");
-
+                        gameObjectsRemove.Add((GameObject)a);
                     }
                 }
             }

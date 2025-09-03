@@ -9,19 +9,28 @@ using System.Windows.Forms;
 
 namespace mini_game.GameObjects
 {
-    public class BotGatherer : GameObject
+    public class BotGatherer : GameObject, ICollidable
     {
         private int speed = 5;
         public Image wizzardRedImage;
         public bool[,] BotHitbox = null;
         private Bitmap wizzardRedBitmap;
 
-        private void InitializeComponent()
+        public bool[,] Hitbox { get; set; }
+        public  Image Image { get; set; }
+        public Point Position { get; set; }
+        public new string Name { get; set; }
+
+        public void InitializeComponent(string name, bool[,] hitbox, Point position, Image image)
         {
+            Position = position;
+            Name = name;
+            Hitbox = hitbox;
+            Image = image;
         }
         public BotGatherer()
         {
-            InitializeComponent();
+            
             this.DoubleBuffered = true;
             wizzardRedImage = Properties.Resources.wizzardRed;
             wizzardRedBitmap = new Bitmap(wizzardRedImage, 64, 64);
@@ -32,7 +41,7 @@ namespace mini_game.GameObjects
 
 
 
-        public void Draw(Graphics g)
+        public override void Draw(Graphics g)
         {
             Point pt = Location;
             g.DrawImage(wizzardRedImage, pt.X, pt.Y, 64, 64); // mit Alphakanal!
@@ -44,6 +53,7 @@ namespace mini_game.GameObjects
             if(c != null)
             {
                 MoveTowards(c.Location.X, c.Location.Y, speed);
+                InitializeComponent("Bot", BotHitbox, Location, wizzardRedImage);
             }
 
         }
@@ -73,6 +83,7 @@ namespace mini_game.GameObjects
                 Location = new Point(pt.X, pt.Y);
                 Core.Bot_x = pt.X;
                 Core.Bot_y = pt.Y;
+                
             }
         }
         private Coin GetClosest()
@@ -98,6 +109,9 @@ namespace mini_game.GameObjects
             }
             return c;
         }
-
+        public override bool Intersect(ICollidable b)
+        {
+            return false;
+        }
     }
 }

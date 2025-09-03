@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace mini_game.GameObjects.Gegner
 {
-    public class Skelet1 : GameObject
+    public class Skelet1 : GameObject, ICollidable
     {
         private int speed = 4;
         public Image Skelet1Image;
@@ -18,9 +18,22 @@ namespace mini_game.GameObjects.Gegner
         public int Skelet1_X = 0;
         public int Skelet1_Y = 0;
 
+        public Point Position { get; set; }
+        public Image Image { get; set; }
+        public bool[,] Hitbox { get; set; }
+        public new string Name { get; set; }
+
+        public void InitializeComponent(string name, bool[,] hitbox, Point position, Image image)
+        {
+            Position = position;
+            Name = name;
+            Hitbox = hitbox;
+            Image = image;
+        }
+
         public Skelet1(int x, int y)
         {
-            InitializeComponent();
+            
             Location = new Point(x, y);
             this.DoubleBuffered = true;
             Skelet1Image = Properties.Resources.Skelet_1400x1400;
@@ -30,26 +43,27 @@ namespace mini_game.GameObjects.Gegner
             Skelet1Bitmap.Dispose();
         }
 
-        public bool Intersects(FireBall fireball)
+        public override bool Intersect(ICollidable b)
         {
-            Point fireBallPos = fireball.Location;
-            if (Math.Abs(Location.X - fireBallPos.X) <= 30 &&
-                Math.Abs(Location.Y - fireBallPos.Y) <= 30)
+            if(b.Name == "FireBall")
+
+            if (Math.Abs(Location.X - b.Position.X) <= 30 &&
+                Math.Abs(Location.Y - b.Position.Y) <= 30)
             {
-                return HitBoxGenerator.PixelHitTest(fireball.FireBallHitbox, fireBallPos, Skelet1Hitbox, Location);
+                if( HitBoxGenerator.PixelHitTest(b.Hitbox, b.Position, Skelet1Hitbox, Location))
+                {
+                    return true;                       
+                }
             }
             return false;
         }
 
-        public void Draw(Graphics g)
+        public override void Draw(Graphics g)
         {
             Point pt = Location;
             g.DrawImage(Skelet1Image, pt.X, pt.Y, 64, 64); // mit Alphakanal!
         }
 
-        private void InitializeComponent()
-        {
-        }
 
         public void MoveTowards(int x, int y, float speed)
         {
@@ -81,6 +95,7 @@ namespace mini_game.GameObjects.Gegner
         public override void GameUpdate()
         {
             MoveTowards(Core.Player_x, Core.Player_y, speed);
+            InitializeComponent("Skelet1", Skelet1Hitbox, Location, Skelet1Image);
         }
     }
 }

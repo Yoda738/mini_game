@@ -8,14 +8,8 @@ using mini_game.GameObjects.Gegner;
 
 namespace mini_game
 {
-    public class GameObject : Control 
+    public class GameObject : Control
     {
-        // Positionen temporärer Objekte
-        private Point Playerpos;
-        private Point Botpos;
-        private Point Shroompos;
-        private Point Skelet1pos;
-        private Point FireBallpos;
 
         List<FireBall> fireballsToRemove = new List<FireBall>();
         List<Skelet1> Skelet1ToRemove = new List<Skelet1>();
@@ -49,24 +43,7 @@ namespace mini_game
 
         private void PVE_Update()
         {
-            
 
-            foreach (Skelet1 s in Core.SkeletList)
-            {
-                Skelet1pos = new Point(s.Skelet1_X, s.Skelet1_Y);
-
-                foreach (FireBall f in Core.FireBalllist)
-                {
-                    // Kontrolieren ob FireBall no exestieren sollte
-
-                    if (s.Intersects(f))
-                    {
-                        Skelet1ToRemove.Add(s);
-                        fireballsToRemove.Add(f);
-                        break;
-                    }
-                }
-            }
 
             foreach (FireBall fireBall in fireballsToRemove)
             {
@@ -104,6 +81,11 @@ namespace mini_game
                 coin.Dispose();
                 Form1.gameObjectsRemove.Add(coin);
             }
+        }
+
+        public virtual void Draw(Graphics g)
+        {
+            // Basismethode, ggf. leer oder mit Standardlogik
         }
 
         public virtual bool Intersect(ICollidable other)

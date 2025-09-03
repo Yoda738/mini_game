@@ -18,12 +18,16 @@ namespace mini_game.GameObjects
         private Bitmap wizzardBitmap;
 
         public bool[,] Hitbox { get; set; }
+        public Image Image { get; set; }
+        public Point Position { get; set; }
         public new string Name { get; set; }
 
-        public void InitializeComponent(string name, bool[,] hitbox)
+        public void InitializeComponent(string name, bool[,] hitbox, Point position, Image image)
         {
+            Position = position;
             Name = name;
             Hitbox = hitbox;
+            Image = image;
         }
 
         public Player()
@@ -35,10 +39,10 @@ namespace mini_game.GameObjects
             Location = new Point(0, 0);
             PlayerHitbox = HitBoxGenerator.GeneratePixelMask(wizzardBitmap);
             wizzardBitmap.Dispose();
-            InitializeComponent("Player", PlayerHitbox);
+            
         }
 
-        public void Draw(Graphics g)
+        public override void Draw(Graphics g)
         {
             Point pt = Location;
             Debug.WriteLine($"Player draw Position: {pt.X}, {pt.Y}");
@@ -76,11 +80,12 @@ namespace mini_game.GameObjects
             Debug.WriteLine($"Player Position: {pt.X}, {pt.Y}");
             // Optional – wird durch Änderung von Left/Top automatisch aktualisiert
             Location = new Point(pt.X, pt.Y);
+            InitializeComponent("Player", PlayerHitbox, Location, wizzardImage);
         }
 
         public override bool Intersect(ICollidable b)
         {
-            return true;
+            return false;
         }
     }
 }

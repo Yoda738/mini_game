@@ -20,6 +20,11 @@ namespace mini_game.GameObjects
         public int Shroom_X = 0;
         public int Shroom_Y = 0;
 
+        public Point Position { get; set; }
+        public Image Image { get; set; }
+        public bool[,] Hitbox { get; set; }
+        public new string Name { get; set; }
+
         public Coin(int x, int y)
         {
             Location = new System.Drawing.Point(x, y);
@@ -30,51 +35,34 @@ namespace mini_game.GameObjects
             shroomsBitmap = new Bitmap(shroomsimage,24,24);
             shroomsHitBox = HitBoxGenerator.GeneratePixelMask(shroomsBitmap);
             shroomsBitmap.Dispose();
-            InitializeComponent("Coin", shroomsHitBox);
+            InitializeComponent("Coin", shroomsHitBox, Location, shroomsimage);
         }
 
         public override bool Intersect(ICollidable b)
         {
-            Debug.WriteLine(b.Name);
-            if (b.Name == "Player")
+            if (b.Name == "Player" || b.Name == "Bot")
             {
-                Point playerPos = new Point(Core.Player_x, Core.Player_y);
-                if (Math.Abs(playerPos.X - Location.X) <= 45 &&
-                    Math.Abs(playerPos.Y - Location.Y) <= 45)
+                if (Math.Abs(b.Position.X - Location.X) <= 45 &&
+                    Math.Abs(b.Position.Y - Location.Y) <= 45)
                 {
-                    if (HitBoxGenerator.PixelHitTest(b.Hitbox, playerPos, shroomsHitBox, Location))
+                    if (HitBoxGenerator.PixelHitTest(b.Hitbox, b.Position, shroomsHitBox, Location))
                     {
-                        Destruct = true;
-                        return true;
-                    }
-                }
-            }
-            if (b is BotGatherer bot)
-            {
-                Point botPos = bot.Location;
-                if (Math.Abs(botPos.X - Location.X) <= 50 &&
-                    Math.Abs(botPos.Y - Location.Y) <= 50)
-                {
-                    if (HitBoxGenerator.PixelHitTest(bot.BotHitbox, botPos, shroomsHitBox, Location))
-                    {
-                        Destruct = true;
                         return true;
                     }
                 }
             }
             return false;
         }
-
-        public bool[,] Hitbox { get; set; }
-        public new string Name { get; set; }
-
-        public void InitializeComponent(string name, bool[,] hitbox)
+       
+        public void InitializeComponent(string name, bool[,] hitbox, Point position, Image image)
         {
+            Position = position;
             Name = name;
             Hitbox = hitbox;
+            Image = image;
         }
 
-        public void Draw(Graphics g)
+        public override void Draw(Graphics g)
         {
             Point pt = Location;
             g.DrawImage(shroomsimage, pt.X, pt.Y, 24, 24); // mit Alphakanal!
