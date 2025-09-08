@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Windows.Forms;
 
-namespace mini_game.GameObjects
+namespace mini_game.Gameobjects
 {
     public class FireBall : GameObject, ICollidable
     {
@@ -30,7 +30,7 @@ namespace mini_game.GameObjects
         public Point Position { get; set; }
         public new string Name { get; set; }
 
-        public FireBall()
+        public FireBall(IGameEngine engine) : base(engine)
         {
             
             MouseX = Core.Mouse_x;
@@ -56,6 +56,10 @@ namespace mini_game.GameObjects
                         return true;
                     }
                 }
+            }
+            if(Destruct == true)
+            {
+                return true;
             }
             return false;
         }

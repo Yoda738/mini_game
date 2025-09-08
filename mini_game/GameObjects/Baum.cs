@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace mini_game.GameObjects
+namespace mini_game.Gameobjects
 {
     public class Baum : GameObject
     {
@@ -18,7 +18,7 @@ namespace mini_game.GameObjects
         public int baum_X = 0;
         public int baum_Y = 0;
 
-        public Baum(int x, int y)
+        public Baum(int x, int y, IGameEngine engine) : base(engine)
         {
             Location = new System.Drawing.Point(x, y);
             baum_X = x;

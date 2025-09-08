@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Diagnostics;
 
-namespace mini_game.GameObjects
+namespace mini_game.Gameobjects
 {
     public class Coin : GameObject , ICollidable
 
@@ -24,8 +24,7 @@ namespace mini_game.GameObjects
         public Image Image { get; set; }
         public bool[,] Hitbox { get; set; }
         public new string Name { get; set; }
-
-        public Coin(int x, int y)
+        public Coin(int x, int y, IGameEngine engine) : base(engine)
         {
             Location = new System.Drawing.Point(x, y);
             Shroom_X = x;
@@ -37,6 +36,7 @@ namespace mini_game.GameObjects
             shroomsBitmap.Dispose();
             InitializeComponent("Coin", shroomsHitBox, Location, shroomsimage);
         }
+
 
         public override bool Intersect(ICollidable b)
         {
@@ -50,6 +50,10 @@ namespace mini_game.GameObjects
                         return true;
                     }
                 }
+            }
+            if (Destruct == true)
+            {
+                return true;
             }
             return false;
         }
@@ -66,7 +70,37 @@ namespace mini_game.GameObjects
         {
             Point pt = Location;
             g.DrawImage(shroomsimage, pt.X, pt.Y, 24, 24); // mit Alphakanal!
-        } 
+        }
+
+        public override void GameUpdate()
+        {
+            Selfdestruct();
+            
+        }
+
+        public override void Spawn()
+        {
+            Coin_Generate(40);
+        }
+
+        private static readonly Random r = new Random();
+        public void Coin_Generate( int Max)
+        {
+            Gameobjects = new List<GameObject>();
+            
+            //int anzahlCoin = engine.Gameobjects.OfType<Coin>().Count();
+
+            Debug.WriteLine("Coin not generated");
+            if (1 >= Max)
+                return;
+
+            int x = r.Next(14, Core.Form1X);
+            int y = r.Next(14, Core.Form1Y);
+
+            Debug.WriteLine("Coin generated");
+            GameEngine.SpawnGameObject(new Coin(x, y, GameEngine));
+
+        }
 
         public void Selfdestruct()
         {
@@ -80,6 +114,14 @@ namespace mini_game.GameObjects
             {
                 Destruct = true;
             }
+
+        }
+
+
+        protected override void Dispose(bool disposing)
+        {
+            base.Dispose(disposing);
+
 
         }
 

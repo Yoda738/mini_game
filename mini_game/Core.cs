@@ -1,5 +1,5 @@
-﻿using mini_game.GameObjects;
-using mini_game.GameObjects.Gegner;
+﻿using mini_game.Gameobjects;
+using mini_game.Gameobjects.Gegner;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,20 +39,7 @@ namespace mini_game
         public static int Bot_x = 0;
         public static int Bot_y = 0;
 
-       
-
-
-
-        public static List<FireBall> FireBalllist = new List<FireBall>();
         public static bool SelfeDestruct = false;
-
-        public static List<BotGatherer> bots = new List<BotGatherer>();
-
-        public static List<Player> player = new List<Player>();
-
-        public static List<Skelet1> SkeletList = new List<Skelet1>();
-
-        public static List<Baum> BaumList = new List<Baum>();
 
         public static int Form1X = 800;
         public static int Form1Y = 450;

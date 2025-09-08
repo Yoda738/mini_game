@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 
-namespace mini_game.GameObjects
+namespace mini_game.Gameobjects
 {
     public class BotGatherer : GameObject, ICollidable
     {
@@ -28,7 +28,7 @@ namespace mini_game.GameObjects
             Hitbox = hitbox;
             Image = image;
         }
-        public BotGatherer()
+        public BotGatherer(IGameEngine engine) : base(engine)
         {
             
             this.DoubleBuffered = true;

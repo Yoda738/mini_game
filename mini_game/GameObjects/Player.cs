@@ -6,9 +6,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Windows.Forms;
-using mini_game.GameObjects.Gegner;
+using mini_game.Gameobjects.Gegner;
 
-namespace mini_game.GameObjects
+namespace mini_game.Gameobjects
 {
      public class Player : GameObject, ICollidable
     {
@@ -30,7 +30,7 @@ namespace mini_game.GameObjects
             Image = image;
         }
 
-        public Player()
+        public Player(IGameEngine engine) : base(engine)
         {
             
             this.DoubleBuffered = true;

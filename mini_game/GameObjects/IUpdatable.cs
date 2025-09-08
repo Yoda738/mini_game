@@ -1,4 +1,4 @@
-﻿namespace mini_game.GameObjects
+﻿namespace mini_game.Gameobjects
 {
     internal interface IUpdatable
     {

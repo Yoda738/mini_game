@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace mini_game.GameObjects.Gegner
+namespace mini_game.Gameobjects.Gegner
 {
     public class Skelet1 : GameObject, ICollidable
     {
@@ -31,7 +31,7 @@ namespace mini_game.GameObjects.Gegner
             Image = image;
         }
 
-        public Skelet1(int x, int y)
+        public Skelet1(int x, int y, IGameEngine engine) : base(engine)
         {
             
             Location = new Point(x, y);
@@ -47,8 +47,8 @@ namespace mini_game.GameObjects.Gegner
         {
             if(b.Name == "FireBall")
 
-            if (Math.Abs(Location.X - b.Position.X) <= 30 &&
-                Math.Abs(Location.Y - b.Position.Y) <= 30)
+            if (Math.Abs(Location.X - b.Position.X) <= 40 &&
+                Math.Abs(Location.Y - b.Position.Y) <= 40)
             {
                 if( HitBoxGenerator.PixelHitTest(b.Hitbox, b.Position, Skelet1Hitbox, Location))
                 {

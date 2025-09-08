@@ -9,19 +9,18 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Diagnostics;
-using mini_game.GameObjects;
-using mini_game.GameObjects.Gegner;
+using mini_game.Gameobjects;
+using mini_game.Gameobjects.Gegner;
 using mini_game;
 
 
 
 namespace mini_game
 {
-    public partial class Form1 : Form
+    public partial class Form1 : Form, IGameEngine
     {
         
-        private List<GameObject> gameObjects = new List<GameObject>();
-        
+        private List<GameObject> gameObjects = new List<GameObject>();        
         public static List<GameObject> gameObjectsRemove = new List<GameObject>();
         
 
@@ -34,32 +33,29 @@ namespace mini_game
 
             KeyPreview = true;
 
-            BotGatherer b = new BotGatherer();
-            Controls.Add(b);
-            Core.bots.Add(b);
-            gameObjects.Add(b);
+            BotGatherer b = new BotGatherer(this);
 
+            Coin coin = new Coin(1,1,this);
+            Controls.Add(coin);
+            gameObjects.Add(coin);
 
-
-            Player player = new Player();
+            Player player = new Player(this);
             Controls.Add(player);
-            Core.player.Add(player);
             gameObjects.Add(player);
 
-            Baum ba = new Baum(200,200);
+            Baum ba = new Baum(200,200,this);
             Controls.Add(ba);
-            Core.BaumList.Add(ba);
 
             this.DoubleBuffered = true;
 
-            DemoClass demo = new DemoClass();
+            GameObject obj = new GameObject(this);
 
-            gameObjects.Add(new GameObject());
-           // gameObjects.Add(new Player());
 
         }
         
         private static readonly Random r = new Random();
+
+        public List<GameObject> Gameobjects => throw new NotImplementedException();
 
         private void OnKeyDown(object sender, KeyEventArgs e)
         {
@@ -96,48 +92,6 @@ namespace mini_game
 
         }
 
-        private void Tree_Generate()
-        {
-
-            if (Core.BaumList.Count >= 20)
-                return;
-        }
-
-
-        private void Coin_Generate()
-        {
-
-            if (Core.Coinlist.Count >= 50)
-                return;
-
-            int x = r.Next(14, Core.Form1X);
-            int y = r.Next(14, Core.Form1Y);
-
-            Coin coin = new Coin(x, y);
-            Controls.Add(coin);
-            gameObjects.Add(coin);
-            label2.Text = $"{Core.Coinlist.Count} Left";
-        }
-
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            Graphics g = e.Graphics;
-            g.Clear(Color.DarkGreen); // Hintergrund
-
-            try
-            {
-                foreach (var fb in gameObjects)
-                    fb.Draw(g); // Zeichnet mit Alpha
-                
-            }
-            catch { }
-        }
-    
-        public void AddCoin()
-        {
-            label1.Text = $"{Core.Coins} Coins";
-        }
-
         private void OnMouseMove(object sender, MouseEventArgs e)
         {
             Core.Mouse_x = e.X;
@@ -150,11 +104,23 @@ namespace mini_game
             Debug.WriteLine("Klick");
             if (e.Button == MouseButtons.Left)
             {
-                FireBall f = new FireBall();
-                Controls.Add(f);
-                gameObjects.Add(f);
+                FireBall f = new FireBall(this);
+
             }
 
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.Clear(Color.DarkGreen); // Hintergrund
+
+            try
+            {
+                foreach (var fb in gameObjects)
+                    fb.Draw(g); // Zeichnet mit Alpha
+            }
+            catch { }
         }
         private void Form1_Resize(object sender, EventArgs e)
         {
@@ -167,74 +133,88 @@ namespace mini_game
             Debug.WriteLine($"Breite: {aktuelleBreite} Höhe: {aktuelleHoehe}");
         }
 
-        private void SkeletSpaner()
+
+
+        
+
+        public void SpawnGameObject(GameObject go)
         {
-            if (Core.SkeletList.Count >= 5)
+            Controls.Add(go);
+            gameObjects.Add(go);
+        }
+
+        private void Tree_Generate()
+        {
+
+        }
+
+
+        public void AddCoin()
+        {
+            label1.Text = $"{Core.Coins} Coins";
+        }
+
+
+
+        private void SkeletSpaner(List<GameObject> objekte, int Max)
+        {
+            // Optional: Anzahl Skelet1 begrenzen (z.B. max 10 im Spiel)
+            int anzahlSkelette = gameObjects.OfType<Skelet1>().Count();
+            if (anzahlSkelette >= Max)
                 return;
 
             int playerRangeMinX = Core.Player_x - 100;
             int playerRangeMaxX = Core.Player_x + 100;
             int playerRangeMinY = Core.Player_y - 100;
             int playerRangeMaxY = Core.Player_y + 100;
+            int x, y;
 
-            int x;
-            int y;
-
-            // X außerhalb des Spielerbereichs wählen
+            // X wählen, nicht im Spielerbereich
             if (r.Next(2) == 0)
-            {
-                // Links vom Spieler
                 x = r.Next(14, Math.Max(14, playerRangeMinX));
-            }
             else
-            {
-                // Rechts vom Spieler
                 x = r.Next(Math.Min(playerRangeMaxX, Core.Form1X), Core.Form1X);
-            }
 
-            // Y außerhalb des Spielerbereichs wählen
+            // Y analog dazu
             if (r.Next(2) == 0)
-            {
-                // Über dem Spieler
                 y = r.Next(14, Math.Max(14, playerRangeMinY));
-            }
             else
-            {
-                // Unter dem Spieler
                 y = r.Next(Math.Min(playerRangeMaxY, Core.Form1Y), Core.Form1Y);
-            }
 
-            // Skelett erstellen
-            Skelet1 s = new Skelet1(x, y);
-            Controls.Add(s);
-            Core.SkeletList.Add(s);
-            gameObjects.Add(s);
+            Skelet1 s = new Skelet1(x, y,this); // Objekt erzeugen
+;            // Liste updaten
         }
 
 
 
         private void GUpdate(object sender, EventArgs e)
         {
-            Debug.WriteLine("update");
-            Coin_Generate();
+            Debug.WriteLine($"gameObjects.Count = {gameObjects.Count}");
             Tree_Generate();
             AddCoin();
-            SkeletSpaner();
+            SkeletSpaner(gameObjects,10);
+
+            
 
             List<ICollidable> collidables = gameObjects.OfType<ICollidable>().ToList();
 
-            foreach (GameObject Object in gameObjects)
+            for (int i = gameObjects.Count - 1; i >= 0; i--)
             {
-                Object.GameUpdate();
+                Debug.WriteLine("Test");
+                gameObjects[i].GameUpdate();
+                gameObjects[i].Spawn();
             }
+
 
 
             for (int i = 0; i < collidables.Count; i++)
             {
+                
                 for (int j = 0; j < collidables.Count; j++)
                 {
                     ICollidable a = collidables[i];
                     ICollidable b = collidables[j];
+                    
 
                     if (a.Intersect(b))
                     {
@@ -253,7 +233,7 @@ namespace mini_game
             }
         }
 
-    private void Ausgabe(object sender, EventArgs e)
+        private void Ausgabe(object sender, EventArgs e)
         {
             Invalidate();
         }
