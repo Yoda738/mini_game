@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace mini_game.Gameobjects.Gegner
+namespace mini_game.GameObjects.Gegner
 {
     public class Gegner : UserControl
     {

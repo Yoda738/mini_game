@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Windows.Forms;
 
-namespace mini_game.Gameobjects
+namespace mini_game.GameObjects
 {
     public class FireBall : GameObject, ICollidable
     {
@@ -112,6 +112,12 @@ namespace mini_game.Gameobjects
                 Destruct = true;
                 
             }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            base.Dispose(disposing);
+            fireballImage.Dispose();
         }
     }
 }

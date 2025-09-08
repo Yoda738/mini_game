@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 
-namespace mini_game.Gameobjects
+namespace mini_game.GameObjects
 {
     public class BotGatherer : GameObject, ICollidable
     {
@@ -90,10 +90,11 @@ namespace mini_game.Gameobjects
         {
             Coin c = null;
             int distClosest = 9999;
+            int anzahlCoin = GameEngine.Gameobjects.OfType<Coin>().Count();
 
-            if(Core.Coinlist.Count > 0)
+            if (anzahlCoin > 0)
             {
-                foreach(var item in Core.Coinlist)
+                foreach(var item in GameEngine.Gameobjects.OfType<Coin>())
                 {
                     float tx = item.Location.X - Location.X;
                     float ty = item.Location.Y - Location.Y;

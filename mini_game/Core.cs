@@ -1,5 +1,5 @@
-﻿using mini_game.Gameobjects;
-using mini_game.Gameobjects.Gegner;
+﻿using mini_game.GameObjects;
+using mini_game.GameObjects.Gegner;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Diagnostics;
 
-namespace mini_game.Gameobjects
+namespace mini_game.GameObjects
 {
     public class Coin : GameObject , ICollidable
 
@@ -24,6 +24,7 @@ namespace mini_game.Gameobjects
         public Image Image { get; set; }
         public bool[,] Hitbox { get; set; }
         public new string Name { get; set; }
+
         public Coin(int x, int y, IGameEngine engine) : base(engine)
         {
             Location = new System.Drawing.Point(x, y);
@@ -73,9 +74,8 @@ namespace mini_game.Gameobjects
         }
 
         public override void GameUpdate()
-        {
-            Selfdestruct();
-            
+        {           
+            Selfdestruct();           
         }
 
         public override void Spawn()
@@ -86,20 +86,16 @@ namespace mini_game.Gameobjects
         private static readonly Random r = new Random();
         public void Coin_Generate( int Max)
         {
-            Gameobjects = new List<GameObject>();
-            
-            //int anzahlCoin = engine.Gameobjects.OfType<Coin>().Count();
+            Debug.WriteLine("777");
+            int anzahlCoin = GameEngine.Gameobjects.OfType<Coin>().Count();
 
-            Debug.WriteLine("Coin not generated");
-            if (1 >= Max)
+            if (anzahlCoin >= Max)
                 return;
 
             int x = r.Next(14, Core.Form1X);
             int y = r.Next(14, Core.Form1Y);
 
-            Debug.WriteLine("Coin generated");
             GameEngine.SpawnGameObject(new Coin(x, y, GameEngine));
-
         }
 
         public void Selfdestruct()
@@ -114,15 +110,11 @@ namespace mini_game.Gameobjects
             {
                 Destruct = true;
             }
-
         }
-
-
         protected override void Dispose(bool disposing)
         {
             base.Dispose(disposing);
-
-
+            shroomsimage.Dispose();
         }
 
     }

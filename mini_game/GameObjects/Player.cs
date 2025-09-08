@@ -6,9 +6,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Windows.Forms;
-using mini_game.Gameobjects.Gegner;
+using mini_game.GameObjects.Gegner;
 
-namespace mini_game.Gameobjects
+namespace mini_game.GameObjects
 {
      public class Player : GameObject, ICollidable
     {
@@ -45,27 +45,22 @@ namespace mini_game.Gameobjects
         public override void Draw(Graphics g)
         {
             Point pt = Location;
-            Debug.WriteLine($"Player draw Position: {pt.X}, {pt.Y}");
             g.DrawImage(wizzardImage, pt.X, pt.Y, 64, 64); // mit Alphakanal!
         }
 
         public override void GameUpdate()
         {
-            Debug.WriteLine("2");
-            Debug.WriteLine("Move");
             Point pt = this.Location;
 
             if (Core.IsUp)
             {
                 pt.Y -= speed;
                 Core.Player_y = pt.Y;
-                Debug.WriteLine("up");
             }
             if (Core.IsDown)
             {
                 pt.Y += speed;
                 Core.Player_y = pt.Y;
-                Debug.WriteLine(pt.X);
             }
             if (Core.IsLeft)
             {
@@ -77,12 +72,15 @@ namespace mini_game.Gameobjects
                 pt.X += speed;
                 Core.Player_x = pt.X;
             }
-            Debug.WriteLine($"Player Position: {pt.X}, {pt.Y}");
             // Optional – wird durch Änderung von Left/Top automatisch aktualisiert
             Location = new Point(pt.X, pt.Y);
             InitializeComponent("Player", PlayerHitbox, Location, wizzardImage);
         }
 
+        public override void Spawn()
+        {
+            base.Spawn();
+        }
         public override bool Intersect(ICollidable b)
         {
             return false;

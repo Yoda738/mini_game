@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace mini_game.Gameobjects
+namespace mini_game.GameObjects
 {
     public class Baum : GameObject
     {

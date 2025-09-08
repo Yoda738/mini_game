@@ -5,8 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Diagnostics;
 
-namespace mini_game.Gameobjects.Gegner
+namespace mini_game.GameObjects.Gegner
 {
     public class Skelet1 : GameObject, ICollidable
     {
@@ -97,5 +98,47 @@ namespace mini_game.Gameobjects.Gegner
             MoveTowards(Core.Player_x, Core.Player_y, speed);
             InitializeComponent("Skelet1", Skelet1Hitbox, Location, Skelet1Image);
         }
+
+        public override void Spawn()
+        {
+            Skelet1_Generate(10);
+        }
+
+        private static readonly Random r = new Random();
+        public void Skelet1_Generate(int Max)
+        {
+           
+            // Optional: Anzahl Skelet1 begrenzen (z.B. max 10 im Spiel)
+            int anzahlSkelette = GameEngine.Gameobjects.OfType<Skelet1>().Count();
+
+            if (anzahlSkelette >= Max)
+                return;
+
+            int playerRangeMinX = Core.Player_x - 100;
+            int playerRangeMaxX = Core.Player_x + 100;
+            int playerRangeMinY = Core.Player_y - 100;
+            int playerRangeMaxY = Core.Player_y + 100;
+            int x, y;
+
+            // X wählen, nicht im Spielerbereich
+            if (r.Next(2) == 0)
+                x = r.Next(14, Math.Max(14, playerRangeMinX));
+            else
+                x = r.Next(Math.Min(playerRangeMaxX, Core.Form1X), Core.Form1X);
+
+            // Y analog dazu
+            if (r.Next(2) == 0)
+                y = r.Next(14, Math.Max(14, playerRangeMinY));
+            else
+                y = r.Next(Math.Min(playerRangeMaxY, Core.Form1Y), Core.Form1Y);
+
+            GameEngine.SpawnGameObject(new Skelet1(x, y, GameEngine));
+        }
+        protected override void Dispose(bool disposing)
+        {
+            base.Dispose(disposing);
+            Skelet1Image.Dispose();
+        }
+
     }
 }

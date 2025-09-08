@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Diagnostics;
 
-namespace mini_game.Gameobjects
+namespace mini_game.GameObjects
 {
     public class Unit : Control
     {

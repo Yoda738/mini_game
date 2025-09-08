@@ -4,8 +4,8 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using mini_game.Gameobjects;
-using mini_game.Gameobjects.Gegner;
+using mini_game.GameObjects;
+using mini_game.GameObjects.Gegner;
 
 namespace mini_game
 {
@@ -15,7 +15,6 @@ namespace mini_game
         List<FireBall> fireballsToRemove = new List<FireBall>();
         List<Skelet1> Skelet1ToRemove = new List<Skelet1>();
         public IGameEngine GameEngine { get; }
-        public static object Gameobjects { get; protected set; }
 
         public GameObject(IGameEngine parentEngine)
         {

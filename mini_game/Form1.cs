@@ -9,8 +9,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Diagnostics;
-using mini_game.Gameobjects;
-using mini_game.Gameobjects.Gegner;
+using mini_game.GameObjects;
+using mini_game.GameObjects.Gegner;
 using mini_game;
 
 
@@ -22,7 +22,9 @@ namespace mini_game
         
         private List<GameObject> gameObjects = new List<GameObject>();        
         public static List<GameObject> gameObjectsRemove = new List<GameObject>();
-        
+
+        private static readonly Random r = new Random();
+        public List<GameObject> Gameobjects => gameObjects;
 
         public Form1()
         {
@@ -39,9 +41,17 @@ namespace mini_game
             Controls.Add(coin);
             gameObjects.Add(coin);
 
+            Skelet1 skelet = new Skelet1(1, 1, this);
+            Controls.Add(skelet);
+            gameObjects.Add(skelet);
+
             Player player = new Player(this);
             Controls.Add(player);
             gameObjects.Add(player);
+
+            BotGatherer bot = new BotGatherer(this);
+            Controls.Add(bot);
+            gameObjects.Add(bot);
 
             Baum ba = new Baum(200,200,this);
             Controls.Add(ba);
@@ -49,17 +59,9 @@ namespace mini_game
             this.DoubleBuffered = true;
 
             GameObject obj = new GameObject(this);
-
-
         }
-        
-        private static readonly Random r = new Random();
-
-        public List<GameObject> Gameobjects => throw new NotImplementedException();
-
         private void OnKeyDown(object sender, KeyEventArgs e)
         {
-            Debug.WriteLine("Key Imput");
             try
             {
                 if (e.KeyCode == Core.KeyUp)
@@ -77,10 +79,8 @@ namespace mini_game
                 Debug.WriteLine("Fehler in OnKeyDown: " + ex.Message);
             }
         }
-
         private void OnKeyUp(object sender, KeyEventArgs e)
         {
-
             if (e.KeyCode == Core.KeyUp)
                 Core.IsUp = false;
             if (e.KeyCode == Core.KeyDown)
@@ -89,25 +89,20 @@ namespace mini_game
                 Core.IsRight = false;
             if (e.KeyCode == Core.KeyLeft)
                 Core.IsLeft = false;
-
         }
 
         private void OnMouseMove(object sender, MouseEventArgs e)
         {
             Core.Mouse_x = e.X;
             Core.Mouse_y = e.Y;
-
         }
 
         private void OnMouseClick(object sender, MouseEventArgs e)
         {
-            Debug.WriteLine("Klick");
             if (e.Button == MouseButtons.Left)
             {
-                FireBall f = new FireBall(this);
-
+                SpawnGameObject(new FireBall(this));
             }
-
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -129,14 +124,18 @@ namespace mini_game
 
             Core.Form1X = aktuelleBreite;
             Core.Form1Y = aktuelleHoehe;
+
+            if (this.WindowState == FormWindowState.Minimized)
+            {
+                timerupdate.Stop(); // Spiel pausieren
+            }
+            else if (this.WindowState == FormWindowState.Normal)
+            {
+                timerupdate.Start(); // Spiel fortsetzen
+            }
             // Beispiel: Ausgabe in einem Label anzeigen
-            Debug.WriteLine($"Breite: {aktuelleBreite} Höhe: {aktuelleHoehe}");
         }
-
-
-
-        
-
+       
         public void SpawnGameObject(GameObject go)
         {
             Controls.Add(go);
@@ -148,64 +147,17 @@ namespace mini_game
 
         }
 
-
-        public void AddCoin()
-        {
-            label1.Text = $"{Core.Coins} Coins";
-        }
-
-
-
-        private void SkeletSpaner(List<GameObject> objekte, int Max)
-        {
-            // Optional: Anzahl Skelet1 begrenzen (z.B. max 10 im Spiel)
-            int anzahlSkelette = gameObjects.OfType<Skelet1>().Count();
-            if (anzahlSkelette >= Max)
-                return;
-
-            int playerRangeMinX = Core.Player_x - 100;
-            int playerRangeMaxX = Core.Player_x + 100;
-            int playerRangeMinY = Core.Player_y - 100;
-            int playerRangeMaxY = Core.Player_y + 100;
-            int x, y;
-
-            // X wählen, nicht im Spielerbereich
-            if (r.Next(2) == 0)
-                x = r.Next(14, Math.Max(14, playerRangeMinX));
-            else
-                x = r.Next(Math.Min(playerRangeMaxX, Core.Form1X), Core.Form1X);
-
-            // Y analog dazu
-            if (r.Next(2) == 0)
-                y = r.Next(14, Math.Max(14, playerRangeMinY));
-            else
-                y = r.Next(Math.Min(playerRangeMaxY, Core.Form1Y), Core.Form1Y);
-
-            Skelet1 s = new Skelet1(x, y,this); // Objekt erzeugen
-;            // Liste updaten
-        }
-
-
-
         private void GUpdate(object sender, EventArgs e)
         {
-            Debug.WriteLine($"gameObjects.Count = {gameObjects.Count}");
             Tree_Generate();
-            AddCoin();
-            SkeletSpaner(gameObjects,10);
-
-            
-
+          
             List<ICollidable> collidables = gameObjects.OfType<ICollidable>().ToList();
 
             for (int i = gameObjects.Count - 1; i >= 0; i--)
             {
-                Debug.WriteLine("Test");
                 gameObjects[i].GameUpdate();
                 gameObjects[i].Spawn();
             }
-
-
 
             for (int i = 0; i < collidables.Count; i++)
             {
@@ -223,7 +175,6 @@ namespace mini_game
                     }
                 }
             }
-
 
             foreach (GameObject Object in gameObjectsRemove)
             {
