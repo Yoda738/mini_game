@@ -17,14 +17,24 @@ using mini_game;
 
 namespace mini_game
 {
-    public partial class Form1 : Form, IGameEngine
+    public partial class Form1 : Form, IGameEngine, IClickable
     {
         
         private List<GameObject> gameObjects = new List<GameObject>();        
         public static List<GameObject> gameObjectsRemove = new List<GameObject>();
-
-        private static readonly Random r = new Random();
         public List<GameObject> Gameobjects => gameObjects;
+
+        public bool IsUp => isUp;
+        public bool IsDown => isDown;
+        public bool IsLeft => isLeft;
+        public bool IsRight => isRight;
+        public bool Mouse_R => throw new NotImplementedException();
+        public bool Mouse_L => throw new NotImplementedException();
+
+        public bool isUp = false;
+        public bool isDown = false;
+        public bool isRight = false;
+        public bool isLeft = false;
 
         public Form1()
         {
@@ -35,23 +45,10 @@ namespace mini_game
 
             KeyPreview = true;
 
-            BotGatherer b = new BotGatherer(this);
-
-            Coin coin = new Coin(1,1,this);
-            Controls.Add(coin);
-            gameObjects.Add(coin);
-
-            Skelet1 skelet = new Skelet1(1, 1, this);
-            Controls.Add(skelet);
-            gameObjects.Add(skelet);
-
-            Player player = new Player(this);
-            Controls.Add(player);
-            gameObjects.Add(player);
-
-            BotGatherer bot = new BotGatherer(this);
-            Controls.Add(bot);
-            gameObjects.Add(bot);
+            SpawnGameObject(new Coin(1,1,this));
+            SpawnGameObject(new Skelet1(1, 1, this));
+            SpawnGameObject(new Player(this, this));
+            SpawnGameObject(new BotGatherer(this));
 
             Baum ba = new Baum(200,200,this);
             Controls.Add(ba);
@@ -64,14 +61,14 @@ namespace mini_game
         {
             try
             {
-                if (e.KeyCode == Core.KeyUp)
-                    Core.IsUp = true;
-                if (e.KeyCode == Core.KeyDown)
-                    Core.IsDown = true;
-                if (e.KeyCode == Core.KeyRight)
-                    Core.IsRight = true;
-                if (e.KeyCode == Core.KeyLeft)
-                    Core.IsLeft = true;
+                if (e.KeyCode == Keys.W)
+                    isUp = true;
+                if (e.KeyCode == Keys.S)
+                    isDown = true;
+                if (e.KeyCode == Keys.D)
+                    isRight = true;
+                if (e.KeyCode == Keys.A)
+                    isLeft = true;
             }
             catch (Exception ex)
             {
@@ -81,14 +78,14 @@ namespace mini_game
         }
         private void OnKeyUp(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Core.KeyUp)
-                Core.IsUp = false;
-            if (e.KeyCode == Core.KeyDown)
-                Core.IsDown = false;
-            if (e.KeyCode == Core.KeyRight)
-                Core.IsRight = false;
-            if (e.KeyCode == Core.KeyLeft)
-                Core.IsLeft = false;
+            if (e.KeyCode == Keys.W)
+                isUp = false;
+            if (e.KeyCode == Keys.S)
+                isDown = false;
+            if (e.KeyCode == Keys.D)
+                isRight = false;
+            if (e.KeyCode == Keys.A)
+                isLeft = false;
         }
 
         private void OnMouseMove(object sender, MouseEventArgs e)
@@ -142,15 +139,9 @@ namespace mini_game
             gameObjects.Add(go);
         }
 
-        private void Tree_Generate()
-        {
-
-        }
-
         private void GUpdate(object sender, EventArgs e)
         {
-            Tree_Generate();
-          
+
             List<ICollidable> collidables = gameObjects.OfType<ICollidable>().ToList();
 
             for (int i = gameObjects.Count - 1; i >= 0; i--)
@@ -187,6 +178,11 @@ namespace mini_game
         private void Ausgabe(object sender, EventArgs e)
         {
             Invalidate();
+        }
+
+        public void OnClick()
+        {
+            throw new NotImplementedException();
         }
     }
 }

@@ -11,9 +11,6 @@ namespace mini_game
 {
     public class GameObject : Control
     {
-
-        List<FireBall> fireballsToRemove = new List<FireBall>();
-        List<Skelet1> Skelet1ToRemove = new List<Skelet1>();
         public IGameEngine GameEngine { get; }
 
         public GameObject(IGameEngine parentEngine)
@@ -21,32 +18,18 @@ namespace mini_game
             // Konstruktor – leer (noch keine Initialisierung nötig)
             GameEngine = parentEngine;
         }
-
-
         public virtual void GameUpdate()
         {
 
         }
-
         public virtual void Spawn()
         {
 
         }
-
-        private void PVE_Update()
-        {
-
-
-         }
-        private void Coin_Vollect()
-        {
-        }
-
         public virtual void Draw(Graphics g)
         {
             // Basismethode, ggf. leer oder mit Standardlogik
         }
-
         public virtual bool Intersect(ICollidable other)
         {
             return false;

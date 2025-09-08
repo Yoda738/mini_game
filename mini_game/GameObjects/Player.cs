@@ -17,6 +17,8 @@ namespace mini_game.GameObjects
         public bool[,] PlayerHitbox = null;
         private Bitmap wizzardBitmap;
 
+        private IClickable input;
+
         public bool[,] Hitbox { get; set; }
         public Image Image { get; set; }
         public Point Position { get; set; }
@@ -30,9 +32,9 @@ namespace mini_game.GameObjects
             Image = image;
         }
 
-        public Player(IGameEngine engine) : base(engine)
+        public Player(IClickable input, IGameEngine engine) : base(engine)
         {
-            
+            this.input = input;
             this.DoubleBuffered = true;
             wizzardImage = Properties.Resources.wizzard;
             wizzardBitmap = new Bitmap(wizzardImage,64,64);
@@ -52,22 +54,23 @@ namespace mini_game.GameObjects
         {
             Point pt = this.Location;
 
-            if (Core.IsUp)
+
+            if (input.IsUp)
             {
                 pt.Y -= speed;
                 Core.Player_y = pt.Y;
             }
-            if (Core.IsDown)
+            if (input.IsDown)
             {
                 pt.Y += speed;
                 Core.Player_y = pt.Y;
             }
-            if (Core.IsLeft)
+            if (input.IsLeft)
             {
                 pt.X -= speed;
                 Core.Player_x = pt.X;
             }
-            if (Core.IsRight)
+            if (input.IsRight)
             {
                 pt.X += speed;
                 Core.Player_x = pt.X;
