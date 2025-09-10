@@ -16,11 +16,6 @@ namespace mini_game.GameObjects
         public bool[,] BotHitbox = null;
         private Bitmap wizzardRedBitmap;
 
-        public bool[,] Hitbox { get; set; }
-        public  Image Image { get; set; }
-        public Point Position { get; set; }
-        public new string Name { get; set; }
-
         public void InitializeComponent(string name, bool[,] hitbox, Point position, Image image)
         {
             Position = position;
@@ -38,7 +33,6 @@ namespace mini_game.GameObjects
             BotHitbox = HitBoxGenerator.GeneratePixelMask(wizzardRedBitmap);
             wizzardRedBitmap.Dispose();
         }
-
 
 
         public override void Draw(Graphics g)

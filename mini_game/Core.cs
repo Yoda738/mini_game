@@ -11,8 +11,8 @@ namespace mini_game
 {
     public static class Core
     {
-        //public static int Player_x = 0;
-        //public static int Player_y = 0;
+        public static int Player_x = 0;
+        public static int Player_y = 0;
 
     }
 }

@@ -25,21 +25,16 @@ namespace mini_game.GameObjects
 
         private int speed = 10;
 
-        public bool[,] Hitbox { get; set; }
-        public Image Image { get; set; }
-        public Point Position { get; set; }
-        public new string Name { get; set; }
-
         private IClickable input;
         private ICollidable collide;
 
-        public FireBall(IClickable input, IGameEngine engine) : base(engine)
+        public FireBall(Point player,int x, int y,IClickable input, IGameEngine engine) : base(engine)
         {
             this.collide = engine as ICollidable;
             this.input = input;
-            Mousex = input.MouseX;
-            Mousey = input.MouseY;
-            Location = new Point(Core.Player_x, Core.Player_y);
+            Mousex = x;
+            Mousey = y;
+            Location = player;
             this.DoubleBuffered = true;
             fireballImage = Properties.Resources.FireBall;
             fireballBitmap = new Bitmap(fireballImage, 40, 40);
@@ -119,17 +114,6 @@ namespace mini_game.GameObjects
                 
             }
         }
-
-        public override void Spawn()
-        {
-            if(input.Mouse_L)
-            { 
-                GameEngine.SpawnGameObject(new FireBall(input, GameEngine));
-                
-            }
-            
-        }
-
         protected override void Dispose(bool disposing)
         {
             base.Dispose(disposing);

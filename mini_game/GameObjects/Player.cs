@@ -10,7 +10,7 @@ using mini_game.GameObjects.Gegner;
 
 namespace mini_game.GameObjects
 {
-     public class Player : GameObject, ICollidable
+     public class Player : GameObject, ICollidable, IKeyboardUser
     {
         private short speed = 5;
         public Image wizzardImage;
@@ -20,10 +20,13 @@ namespace mini_game.GameObjects
         private IClickable input;
         public ICollidable collide;
 
-        public bool[,] Hitbox { get; set; }
-        public Image Image { get; set; }
-        public Point Position { get; set; }
-        public new string Name { get; set; }
+        private bool IsUp = false;
+        private bool IsDown = false;
+        private bool IsLeft = false;
+        private bool IsRight = false;
+
+
+        // public string Name { get; set; }
 
         public void InitializeComponent(string name, bool[,] hitbox, Point position, Image image)
         {
@@ -42,8 +45,7 @@ namespace mini_game.GameObjects
             wizzardBitmap = new Bitmap(wizzardImage,64,64);
             Location = new Point(0, 0);
             PlayerHitbox = HitBoxGenerator.GeneratePixelMask(wizzardBitmap);
-            wizzardBitmap.Dispose();
-            
+            wizzardBitmap.Dispose();           
         }
 
         public override void Draw(Graphics g)
@@ -54,31 +56,15 @@ namespace mini_game.GameObjects
 
         public override void GameUpdate()
         {
-            Point pt = this.Location;
+            Point pt = Location;
 
-
-            if (input.IsUp)
-            {
-                pt.Y -= speed;
-                Core.Player_y = pt.Y;
-            }
-            if (input.IsDown)
-            {
-                pt.Y += speed;
-                Core.Player_y = pt.Y;
-            }
-            if (input.IsLeft)
-            {
-                pt.X -= speed;
-                Core.Player_x = pt.X;
-            }
-            if (input.IsRight)
-            {
-                pt.X += speed;
-                Core.Player_x = pt.X;
-            }
+            if (IsUp) pt.Y -= speed;
+            if (IsDown) pt.Y += speed;
+            if (IsLeft) pt.X -= speed;
+            if (IsRight) pt.X += speed;
+            
             // Optional – wird durch Änderung von Left/Top automatisch aktualisiert
-            Location = new Point(pt.X, pt.Y);
+            Location = pt;
             InitializeComponent("Player", PlayerHitbox, Location, wizzardImage);
         }
 
@@ -89,6 +75,22 @@ namespace mini_game.GameObjects
         public override bool Intersect(ICollidable b)
         {
             return false;
+        }
+
+        public void OnKeyDown(Keys key)
+        {
+            if (key == Keys.W) IsUp = true;
+            if (key == Keys.S) IsDown = true;
+            if (key == Keys.A) IsLeft = true;
+            if (key == Keys.D) IsRight = true;
+        }
+
+        public void OnKeyUP(Keys key)
+        {
+            if (key == Keys.W) IsUp = false;
+            if (key == Keys.S) IsDown = false;
+            if (key == Keys.A) IsLeft = false;
+            if (key == Keys.D) IsRight = false;
         }
     }
 }

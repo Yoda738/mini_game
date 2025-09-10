@@ -13,6 +13,10 @@ namespace mini_game
     {
         public IGameEngine GameEngine { get; }
 
+        public Point Position { get; set; }
+        public bool[,] Hitbox { get; set; }
+        public Image Image { get; set; }
+
         public GameObject(IGameEngine parentEngine)
         {
             // Konstruktor – leer (noch keine Initialisierung nötig)
@@ -34,6 +38,8 @@ namespace mini_game
         {
             return false;
         }
+
+        
     }
 }
 

@@ -9,7 +9,7 @@ using System.Diagnostics;
 
 namespace mini_game.GameObjects
 {
-    public class Coin : GameObject , ICollidable
+    public class Coin : GameObject , ICollidable, IForm
 
     {
         public bool Destruct { get; private set; }
@@ -19,18 +19,22 @@ namespace mini_game.GameObjects
         public bool ImageSet = true; 
         public int Shroom_X = 0;
         public int Shroom_Y = 0;
+        private int Hight = 450;
+        private int Widtht = 800;
 
-        public Point Position { get; set; }
-        public Image Image { get; set; }
-        public bool[,] Hitbox { get; set; }
-        public new string Name { get; set; }
+        int IForm.Widtht => form.Widtht;
+        int IForm.Hight => form.Hight;
 
+        private IForm form;
         private IClickable input;
 
-        public Coin(int x, int y, IClickable input, IGameEngine engine) : base(engine)
+        public Coin(int x, int y,IForm form, IClickable input, IGameEngine engine) : base(engine)
         {
             this.input = input;
+            this.form = form;
             Location = new System.Drawing.Point(x, y);
+            Hight = form.Hight;
+            Widtht = form.Widtht;
             Shroom_X = x;
             Shroom_Y = y;          
             this.DoubleBuffered = true;
@@ -94,23 +98,23 @@ namespace mini_game.GameObjects
             if (anzahlCoin >= Max)
                 return;
 
-            int x = r.Next(14, input.Widtht);
-            int y = r.Next(14, input.Hight);
+            int x = r.Next(14, Widtht);
+            int y = r.Next(14, Hight);
 
-            Debug.WriteLine($"X {input.Widtht} Y {input.Hight}");
+            Debug.WriteLine($"X {Widtht} Y {Hight}");
 
-            GameEngine.SpawnGameObject(new Coin(x, y,input, GameEngine));
+            GameEngine.SpawnGameObject(new Coin(x, y,form,input, GameEngine));
         }
 
         public void Selfdestruct()
         {
             Point pt = Location;
 
-            if (input.Widtht < pt.X)
+            if (Widtht < pt.X)
             {
                 Destruct = true;
             }
-            if (input.Hight < pt.Y)
+            if (Hight < pt.Y)
             {
                 Destruct = true;
             }
@@ -121,5 +125,10 @@ namespace mini_game.GameObjects
             shroomsimage.Dispose();
         }
 
+        public void Formresize(int width, int hight)
+        {
+            Widtht = width;
+            Hight = hight;
+        }
     }
 }

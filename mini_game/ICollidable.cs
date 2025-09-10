@@ -11,7 +11,6 @@ namespace mini_game
     public interface ICollidable
     {
         bool[,] Hitbox { get; set; }
-
         Image Image { get; set; }
         Point Position { get; set; }
         string Name { get; set; }
