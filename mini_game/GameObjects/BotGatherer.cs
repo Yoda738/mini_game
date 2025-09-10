@@ -72,8 +72,6 @@ namespace mini_game.GameObjects
                 pt.Y = (int)(pt.Y + speed * ty / length);
 
                 Location = new Point(pt.X, pt.Y);
-                Core.Bot_x = pt.X;
-                Core.Bot_y = pt.Y;
             }
             else
             {
@@ -81,8 +79,6 @@ namespace mini_game.GameObjects
                 pt.Y = y;
 
                 Location = new Point(pt.X, pt.Y);
-                Core.Bot_x = pt.X;
-                Core.Bot_y = pt.Y;
                 
             }
         }
@@ -92,21 +88,27 @@ namespace mini_game.GameObjects
             int distClosest = 9999;
             int anzahlCoin = GameEngine.Gameobjects.OfType<Coin>().Count();
 
-            if (anzahlCoin > 0)
+            if (anzahlCoin > 1)
             {
-                foreach(var item in GameEngine.Gameobjects.OfType<Coin>())
+                var coins = GameEngine.Gameobjects.OfType<Coin>().ToList();
+
+                for (int i = 1; i < coins.Count; i++)
                 {
+                    var item = coins[i];
+
                     float tx = item.Location.X - Location.X;
                     float ty = item.Location.Y - Location.Y;
 
-                    int lenght = (int)Math.Sqrt(tx * tx + ty * ty);
+                    int length = (int)Math.Sqrt(tx * tx + ty * ty);
 
-                    if(lenght < distClosest)
+                    if (length < distClosest)
                     {
-                        distClosest = lenght;
+                        distClosest = length;
                         c = item;
                     }
-                }     
+                }
+
+
             }
             return c;
         }

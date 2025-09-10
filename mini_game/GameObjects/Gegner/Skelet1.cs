@@ -24,6 +24,8 @@ namespace mini_game.GameObjects.Gegner
         public bool[,] Hitbox { get; set; }
         public new string Name { get; set; }
 
+        private IClickable input;
+
         public void InitializeComponent(string name, bool[,] hitbox, Point position, Image image)
         {
             Position = position;
@@ -32,9 +34,9 @@ namespace mini_game.GameObjects.Gegner
             Image = image;
         }
 
-        public Skelet1(int x, int y, IGameEngine engine) : base(engine)
+        public Skelet1(int x, int y,IClickable input, IGameEngine engine) : base(engine)
         {
-            
+            this.input = input;
             Location = new Point(x, y);
             this.DoubleBuffered = true;
             Skelet1Image = Properties.Resources.Skelet_1400x1400;
@@ -124,15 +126,15 @@ namespace mini_game.GameObjects.Gegner
             if (r.Next(2) == 0)
                 x = r.Next(14, Math.Max(14, playerRangeMinX));
             else
-                x = r.Next(Math.Min(playerRangeMaxX, Core.Form1X), Core.Form1X);
+                x = r.Next(Math.Min(playerRangeMaxX, input.Widtht), input.Widtht);
 
             // Y analog dazu
             if (r.Next(2) == 0)
                 y = r.Next(14, Math.Max(14, playerRangeMinY));
             else
-                y = r.Next(Math.Min(playerRangeMaxY, Core.Form1Y), Core.Form1Y);
+                y = r.Next(Math.Min(playerRangeMaxY, input.Hight), input.Hight);
 
-            GameEngine.SpawnGameObject(new Skelet1(x, y, GameEngine));
+            GameEngine.SpawnGameObject(new Skelet1(x, y,input, GameEngine));
         }
         protected override void Dispose(bool disposing)
         {

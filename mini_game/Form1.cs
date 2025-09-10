@@ -28,26 +28,51 @@ namespace mini_game
         public bool IsDown => isDown;
         public bool IsLeft => isLeft;
         public bool IsRight => isRight;
-        public bool Mouse_R => throw new NotImplementedException();
-        public bool Mouse_L => throw new NotImplementedException();
+        public bool Mouse_R => mouse_R;
+        public bool Mouse_L => mouse_L;
+
+        public int MouseX => mouseX;
+        public int MouseY => mouseY;
+        public int Widtht => widtht;
+        public int Hight => height;
 
         public bool isUp = false;
         public bool isDown = false;
         public bool isRight = false;
         public bool isLeft = false;
+        public bool mouse_R = false;
+        public bool mouse_L = false;
 
-        public Form1()
+        public int mouseX = 0;
+        public int mouseY = 0;
+
+        public int widtht = 800;
+        public int height = 450;
+
+
+        private readonly IClickable _clickable;
+
+        public Form1(IClickable clickable)
         {
+            _clickable = clickable;
+            
             InitializeComponent();
+
             timerupdate.Start();
 
             this.Resize += Form1_Resize;
 
             KeyPreview = true;
+            GameObject obj = new GameObject(this);
 
-            SpawnGameObject(new Coin(1,1,this));
-            SpawnGameObject(new Skelet1(1, 1, this));
-            SpawnGameObject(new Player(this, this));
+            FireBall f = new FireBall(this,this);
+            gameObjects.Add(f);
+            Coin c = new Coin(1, 1,this, this);
+            gameObjects.Add(c);
+            Skelet1 s = new Skelet1(1, 1,this, this);
+            gameObjects.Add(s);
+
+            SpawnGameObject(new Player(this,this));
             SpawnGameObject(new BotGatherer(this));
 
             Baum ba = new Baum(200,200,this);
@@ -55,19 +80,33 @@ namespace mini_game
 
             this.DoubleBuffered = true;
 
-            GameObject obj = new GameObject(this);
+           
         }
+
+        public Form1()
+        {
+        }
+
         private void OnKeyDown(object sender, KeyEventArgs e)
+        {
+            OnKeyDown(e.KeyCode);
+        }
+        private void OnKeyUp(object sender, KeyEventArgs e)
+        {
+            OnKeyUP(e.KeyCode);
+        }
+
+        public void OnKeyDown(Keys key)
         {
             try
             {
-                if (e.KeyCode == Keys.W)
+                if (key == Keys.W)
                     isUp = true;
-                if (e.KeyCode == Keys.S)
+                if (key == Keys.S)
                     isDown = true;
-                if (e.KeyCode == Keys.D)
+                if (key == Keys.D)
                     isRight = true;
-                if (e.KeyCode == Keys.A)
+                if (key == Keys.A)
                     isLeft = true;
             }
             catch (Exception ex)
@@ -76,32 +115,41 @@ namespace mini_game
                 Debug.WriteLine("Fehler in OnKeyDown: " + ex.Message);
             }
         }
-        private void OnKeyUp(object sender, KeyEventArgs e)
+
+        public void OnKeyUP(Keys key)
         {
-            if (e.KeyCode == Keys.W)
+            if (key == Keys.W)
                 isUp = false;
-            if (e.KeyCode == Keys.S)
+            if (key == Keys.S)
                 isDown = false;
-            if (e.KeyCode == Keys.D)
+            if (key == Keys.D)
                 isRight = false;
-            if (e.KeyCode == Keys.A)
+            if (key == Keys.A)
                 isLeft = false;
         }
 
         private void OnMouseMove(object sender, MouseEventArgs e)
         {
-            Core.Mouse_x = e.X;
-            Core.Mouse_y = e.Y;
+           // Core.Mouse_x = e.X;
+           // Core.Mouse_y = e.Y;
         }
 
         private void OnMouseClick(object sender, MouseEventArgs e)
         {
-            if (e.Button == MouseButtons.Left)
-            {
-                SpawnGameObject(new FireBall(this));
-            }
+            OnClick(e.Button, e.X, e.Y); // hier X und Y mit übergeben
         }
 
+        public void OnClick(MouseButtons button, int x, int y)
+        {
+            if (button == MouseButtons.Left)
+            {
+                mouse_L = true;
+                mouseX = x;
+                mouseY = y;
+
+                // hier kannst du mouseX und mouseY weiterverwenden
+            }
+        }
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -109,20 +157,19 @@ namespace mini_game
 
             try
             {
-                foreach (var fb in gameObjects)
-                    fb.Draw(g); // Zeichnet mit Alpha
+                for (int i = 3; i < gameObjects.Count; i++)
+                {
+                    gameObjects[i].Draw(g); // Zeichnet mit Alpha
+                }
             }
             catch { }
         }
         private void Form1_Resize(object sender, EventArgs e)
         {
-            int aktuelleBreite = this.Width;  // Aktuelle Fensterbreite
-            int aktuelleHoehe = this.Height;  // Aktuelle Fensterhöhe
+            // Aktuelle Fensterhöhe
+            Formresize(this.Width, this.Height);
 
-            Core.Form1X = aktuelleBreite;
-            Core.Form1Y = aktuelleHoehe;
-
-            if (this.WindowState == FormWindowState.Minimized)
+ /*           if (this.WindowState == FormWindowState.Minimized)
             {
                 timerupdate.Stop(); // Spiel pausieren
             }
@@ -130,13 +177,18 @@ namespace mini_game
             {
                 timerupdate.Start(); // Spiel fortsetzen
             }
-            // Beispiel: Ausgabe in einem Label anzeigen
+ */           // Beispiel: Ausgabe in einem Label anzeigen
         }
-       
+        public void Formresize(int width, int hight)
+        {
+            height = hight;
+            widtht = width;
+        }
         public void SpawnGameObject(GameObject go)
         {
-            Controls.Add(go);
+           // Controls.Add(go);
             gameObjects.Add(go);
+            mouse_L = false;
         }
 
         private void GUpdate(object sender, EventArgs e)
@@ -150,10 +202,10 @@ namespace mini_game
                 gameObjects[i].Spawn();
             }
 
-            for (int i = 0; i < collidables.Count; i++)
+            for (int i = 3; i < collidables.Count; i++)
             {
                 
-                for (int j = 0; j < collidables.Count; j++)
+                for (int j = 3; j < collidables.Count; j++)
                 {
                     ICollidable a = collidables[i];
                     ICollidable b = collidables[j];
@@ -161,7 +213,6 @@ namespace mini_game
 
                     if (a.Intersect(b))
                     {
-                        Console.WriteLine($"Collision detected between object {i} and object {j}");
                         gameObjectsRemove.Add((GameObject)a);
                     }
                 }
@@ -180,9 +231,6 @@ namespace mini_game
             Invalidate();
         }
 
-        public void OnClick()
-        {
-            throw new NotImplementedException();
-        }
+
     }
 }

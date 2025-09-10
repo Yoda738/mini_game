@@ -25,8 +25,11 @@ namespace mini_game.GameObjects
         public bool[,] Hitbox { get; set; }
         public new string Name { get; set; }
 
-        public Coin(int x, int y, IGameEngine engine) : base(engine)
+        private IClickable input;
+
+        public Coin(int x, int y, IClickable input, IGameEngine engine) : base(engine)
         {
+            this.input = input;
             Location = new System.Drawing.Point(x, y);
             Shroom_X = x;
             Shroom_Y = y;          
@@ -86,27 +89,28 @@ namespace mini_game.GameObjects
         private static readonly Random r = new Random();
         public void Coin_Generate( int Max)
         {
-            Debug.WriteLine("777");
             int anzahlCoin = GameEngine.Gameobjects.OfType<Coin>().Count();
 
             if (anzahlCoin >= Max)
                 return;
 
-            int x = r.Next(14, Core.Form1X);
-            int y = r.Next(14, Core.Form1Y);
+            int x = r.Next(14, input.Widtht);
+            int y = r.Next(14, input.Hight);
 
-            GameEngine.SpawnGameObject(new Coin(x, y, GameEngine));
+            Debug.WriteLine($"X {input.Widtht} Y {input.Hight}");
+
+            GameEngine.SpawnGameObject(new Coin(x, y,input, GameEngine));
         }
 
         public void Selfdestruct()
         {
             Point pt = Location;
 
-            if (Core.Form1X < pt.X)
+            if (input.Widtht < pt.X)
             {
                 Destruct = true;
             }
-            if (Core.Form1Y < pt.Y)
+            if (input.Hight < pt.Y)
             {
                 Destruct = true;
             }

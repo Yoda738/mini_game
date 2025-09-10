@@ -11,8 +11,8 @@ namespace mini_game.GameObjects
 {
     public class FireBall : GameObject, ICollidable
     {
-        private int MouseX = 0;
-        private int MouseY = 0;
+        private int Mousex = 0;
+        private int Mousey = 0;
 
         public bool Destruct = false;
 
@@ -30,18 +30,25 @@ namespace mini_game.GameObjects
         public Point Position { get; set; }
         public new string Name { get; set; }
 
-        public FireBall(IGameEngine engine) : base(engine)
+        private IClickable input;
+        private ICollidable collide;
+
+        public FireBall(IClickable input, IGameEngine engine) : base(engine)
         {
-            
-            MouseX = Core.Mouse_x;
-            MouseY = Core.Mouse_y;
+            this.collide = engine as ICollidable;
+            this.input = input;
+            Mousex = input.MouseX;
+            Mousey = input.MouseY;
             Location = new Point(Core.Player_x, Core.Player_y);
             this.DoubleBuffered = true;
             fireballImage = Properties.Resources.FireBall;
             fireballBitmap = new Bitmap(fireballImage, 40, 40);
             FireBallHitbox = HitBoxGenerator.GeneratePixelMask(fireballBitmap);
             fireballBitmap.Dispose();
+        }
 
+        public FireBall(IGameEngine parentEngine) : base(parentEngine)
+        {
         }
 
         public override bool Intersect(ICollidable b)
@@ -79,9 +86,8 @@ namespace mini_game.GameObjects
 
         public override void GameUpdate()
         {
-            //base.GameUpdate();
-            Debug.WriteLine("3");
-            MoveTowards(MouseX, MouseY, speed);
+
+            MoveTowards(Mousex, Mousey, speed);
             InitializeComponent("FireBall", FireBallHitbox, Location, fireballImage);
         }
 
@@ -112,6 +118,16 @@ namespace mini_game.GameObjects
                 Destruct = true;
                 
             }
+        }
+
+        public override void Spawn()
+        {
+            if(input.Mouse_L)
+            { 
+                GameEngine.SpawnGameObject(new FireBall(input, GameEngine));
+                
+            }
+            
         }
 
         protected override void Dispose(bool disposing)

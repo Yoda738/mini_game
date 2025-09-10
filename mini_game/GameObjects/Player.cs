@@ -18,6 +18,7 @@ namespace mini_game.GameObjects
         private Bitmap wizzardBitmap;
 
         private IClickable input;
+        public ICollidable collide;
 
         public bool[,] Hitbox { get; set; }
         public Image Image { get; set; }
@@ -34,6 +35,7 @@ namespace mini_game.GameObjects
 
         public Player(IClickable input, IGameEngine engine) : base(engine)
         {
+            this.collide = engine as ICollidable;
             this.input = input;
             this.DoubleBuffered = true;
             wizzardImage = Properties.Resources.wizzard;
