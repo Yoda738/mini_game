@@ -9,7 +9,7 @@ using System.Diagnostics;
 
 namespace mini_game.GameObjects.Gegner
 {
-    public class Skelet1 : GameObject, ICollidable, IForm
+    public class Skelet1 : GameObject, ICollidable
     {
         private int speed = 4;
         public Image Skelet1Image;
@@ -19,16 +19,11 @@ namespace mini_game.GameObjects.Gegner
         public int Skelet1_X = 0;
         public int Skelet1_Y = 0;
 
-        private int Widtht = 800;
-        private int Hight = 450;
-
-        int IForm.Widtht => form.Widtht;
-        int IForm.Hight => form.Hight;
+        private int Player_X = 0;
+        private int Player_Y = 0;
 
         private IClickable input;
-        private IForm form;
         private ICollidable collidable;
-
         public void InitializeComponent(string name, bool[,] hitbox, Point position, Image image)
         {
             Position = position;
@@ -37,14 +32,12 @@ namespace mini_game.GameObjects.Gegner
             Image = image;
         }
 
-        public Skelet1(int x, int y,IForm form, IClickable input, IGameEngine engine) : base(engine)
+        public Skelet1(int x, int y, IClickable input, IGameEngine engine) : base(engine)
         {
             this.collidable = collidable; 
             this.input = input;
-            this.form = form;
-            Widtht = form.Widtht;
-            Hight = form.Hight;
             Location = new Point(x, y);
+
             this.DoubleBuffered = true;
             Skelet1Image = Properties.Resources.Skelet_1400x1400;
             Skelet1Bitmap = new Bitmap(Skelet1Image, 64, 64);
@@ -55,6 +48,11 @@ namespace mini_game.GameObjects.Gegner
 
         public override bool Intersect(ICollidable b)
         {
+            if(b.Name ==  "Player" )
+            {
+                Player_X = b.Position.X;
+                Player_Y = b.Position.Y;
+            }
             if(b.Name == "FireBall")
 
             if (Math.Abs(Location.X - b.Position.X) <= 40 &&
@@ -104,55 +102,17 @@ namespace mini_game.GameObjects.Gegner
 
         public override void GameUpdate()
         {
-            MoveTowards(Core.Player_x, Core.Player_y, speed);
+            MoveTowards(Player_X, Player_Y, speed);
             InitializeComponent("Skelet1", Skelet1Hitbox, Location, Skelet1Image);
         }
 
-        public override void Spawn()
-        {
-            Skelet1_Generate(10);
-        }
 
-        private static readonly Random r = new Random();
-        public void Skelet1_Generate(int Max)
-        {
-           
-            // Optional: Anzahl Skelet1 begrenzen (z.B. max 10 im Spiel)
-            int anzahlSkelette = GameEngine.Gameobjects.OfType<Skelet1>().Count();
-
-            if (anzahlSkelette >= Max)
-                return;
-
-            int playerRangeMinX = Core.Player_x - 100;
-            int playerRangeMaxX = Core.Player_x + 100;
-            int playerRangeMinY = Core.Player_y - 100;
-            int playerRangeMaxY = Core.Player_y + 100;
-            int x, y;
-
-            // X wählen, nicht im Spielerbereich
-            if (r.Next(2) == 0)
-                x = r.Next(14, Math.Max(14, playerRangeMinX));
-            else
-                x = r.Next(Math.Min(playerRangeMaxX, Widtht), Widtht);
-
-            // Y analog dazu
-            if (r.Next(2) == 0)
-                y = r.Next(14, Math.Max(14, playerRangeMinY));
-            else
-                y = r.Next(Math.Min(playerRangeMaxY, Hight), Hight);
-
-            GameEngine.SpawnGameObject(new Skelet1(x, y,form,input, GameEngine));
-        }
         protected override void Dispose(bool disposing)
         {
             base.Dispose(disposing);
             Skelet1Image.Dispose();
         }
 
-        public void Formresize(int width, int hight)
-        {
-            Width = width;
-            Hight = hight;
-        }
+
     }
 }

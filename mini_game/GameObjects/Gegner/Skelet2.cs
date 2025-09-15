@@ -70,7 +70,7 @@ namespace mini_game.GameObjects.Gegner
         }
         private void update(object sender, EventArgs e)
         {
-            MoveTowards(Core.Player_x, Core.Player_y, speed);
+           // MoveTowards(Core.Player_x, Core.Player_y, speed);
         }
     }
 }

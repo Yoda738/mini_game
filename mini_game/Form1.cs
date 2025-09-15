@@ -53,11 +53,14 @@ namespace mini_game
 //            gameObjects.Add(f);
             Coin c = new Coin(1, 1,this,this, this);
             gameObjects.Add(c);
-            Skelet1 s = new Skelet1(1, 1,this,this, this);
-            gameObjects.Add(s);
 
-            SpawnGameObject(new Player(this,this));
+
+            SpawnGameObject(new Player(this, this));
             SpawnGameObject(new BotGatherer(this));
+
+            var skSpawner = new SkeletSpawner(this, this);
+            SpawnGameObject(skSpawner);
+            gameObjects.Add(skSpawner);
 
             var fbSpawner = new FireballSpawner(this);
             SpawnGameObject(fbSpawner);
@@ -119,8 +122,7 @@ namespace mini_game
         }
 
         public void OnClick(MouseButtons button, int x, int y)
-        {
-            
+        {  
             for (int i = gameObjects.Count-1; i >= 0; i--)
             {
                 var go = gameObjects[i]; // aktuelles Objekt holen
@@ -137,7 +139,7 @@ namespace mini_game
 
             try
             {
-                for (int i = 2; i < gameObjects.Count; i++)
+                for (int i = 1; i < gameObjects.Count; i++)
                 {
                     gameObjects[i].Draw(g); // Zeichnet mit Alpha
                 }
@@ -189,10 +191,10 @@ namespace mini_game
                 gameObjects[i].Spawn();
             }
 
-            for (int i = 2; i < collidables.Count; i++)
+            for (int i = 1; i < collidables.Count; i++)
             {
                 
-                for (int j = 2; j < collidables.Count; j++)
+                for (int j = 1; j < collidables.Count; j++)
                 {
                     ICollidable a = collidables[i];
                     ICollidable b = collidables[j];
