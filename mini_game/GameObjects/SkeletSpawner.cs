@@ -42,6 +42,7 @@ namespace mini_game.GameObjects
 
             // Optional: Anzahl Skelet1 begrenzen (z.B. max 10 im Spiel)
             int anzahlSkelette = GameEngine.Gameobjects.OfType<Skelet1>().Count();
+            anzahlSkelette += GameEngine.Gameobjects.OfType<Skelet2>().Count();
 
             if (anzahlSkelette >= Max)
                 return;
@@ -59,7 +60,7 @@ namespace mini_game.GameObjects
             int playerRangeMaxX = spawnPos.X + 100;
             int playerRangeMinY = spawnPos.Y - 100;
             int playerRangeMaxY = spawnPos.Y + 100;
-            int x, y;
+            int x, y,s;
 
             // X wählen, nicht im Spielerbereich
             if (r.Next(2) == 0)
@@ -73,7 +74,11 @@ namespace mini_game.GameObjects
             else
                 y = r.Next(Math.Min(playerRangeMaxY, Hight), Hight);
 
-            GameEngine.SpawnGameObject(new Skelet1(x, y, input, GameEngine));
+            s = r.Next(2);
+            if(s == 0)
+                GameEngine.SpawnGameObject(new Skelet1(x, y, input, GameEngine));
+            if(s == 1)
+                GameEngine.SpawnGameObject(new Skelet2(x, y, input, GameEngine));
         }
 
         public void Formresize(int width, int hight)

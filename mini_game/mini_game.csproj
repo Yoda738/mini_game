@@ -52,6 +52,9 @@
     <Compile Include="GameObjects\FireballSpawner.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="GameObjects\Gegner\EnemyBase.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="GameObjects\SkeletSpawner.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -82,7 +85,7 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="GameObjects\Gegner\Skelet2.cs">
-      <SubType>UserControl</SubType>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="GameObjects\IUpdatable.cs" />
     <Compile Include="GameObjects\Player.cs">
