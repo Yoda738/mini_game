@@ -14,7 +14,7 @@
 *.userosscache
 *.sln.docstates
 
-*.png
+//*.png
 *.bmp
 
 # User-specific files (MonoDevelop/Xamarin Studio)
