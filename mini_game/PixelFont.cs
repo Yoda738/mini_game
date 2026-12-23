@@ -1,19 +1,21 @@
+using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace MiniGame.Engine;
+namespace mini_game;
 
 /// <summary>
-/// Eine winzige eingebaute Pixel-Schrift (3×5 Pixel pro Zeichen), damit für
-/// Text keine Font-Dateien oder Content-Pipeline nötig sind.
-/// Unterstützt Ziffern, Grossbuchstaben, Leerzeichen und ein paar Satzzeichen.
+/// A tiny built-in pixel font (3×5 pixels per character), so no font files
+/// or content pipeline are needed for text.
+/// Supports digits, capital letters, space and a few punctuation marks.
 /// </summary>
 public sealed class PixelFont : IDisposable
 {
     private const int GlyphWidth = 3;
     private const int GlyphHeight = 5;
 
-    // Jede Zeile ist eine Pixelzeile des Zeichens, '#' = Pixel an.
+    // Each string is one row of pixels of the character, '#' = pixel on.
     private static readonly Dictionary<char, string[]> Glyphs = new()
     {
         ['0'] = ["###", "#.#", "#.#", "#.#", "###"],
@@ -68,7 +70,7 @@ public sealed class PixelFont : IDisposable
         _pixel.SetData([Color.White]);
     }
 
-    /// <summary>Breite des Textes in Pixeln bei gegebener Skalierung.</summary>
+    /// <summary>Width of the text in pixels at the given scale.</summary>
     public static int MeasureWidth(string text, int scale) =>
         text.Length == 0 ? 0 : (text.Length * (GlyphWidth + 1) - 1) * scale;
 
@@ -81,7 +83,7 @@ public sealed class PixelFont : IDisposable
 
         foreach (char c in text.ToUpperInvariant())
         {
-            if (Glyphs.TryGetValue(c, out string[]? rows))
+            if (Glyphs.TryGetValue(c, out string[] rows))
             {
                 for (int row = 0; row < GlyphHeight; row++)
                     for (int col = 0; col < GlyphWidth; col++)

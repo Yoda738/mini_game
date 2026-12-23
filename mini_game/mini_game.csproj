@@ -3,9 +3,10 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>MiniGame</RootNamespace>
+    <RootNamespace>mini_game</RootNamespace>
+    <AssemblyName>mini_game</AssemblyName>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
     <RollForward>Major</RollForward>
   </PropertyGroup>
 
@@ -13,9 +14,9 @@
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.6.1" />
   </ItemGroup>
 
-  <!-- Bilder werden direkt als PNG geladen (keine Content-Pipeline nötig). -->
+  <!-- Images are loaded directly as PNG files at the start (see Properties/Resources.cs). -->
   <ItemGroup>
-    <None Include="Content\**\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Resources\*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
